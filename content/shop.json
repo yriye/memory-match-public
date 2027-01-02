@@ -1,0 +1,206 @@
+[
+  {
+    "id": "variation_ticket",
+    "name": "变奏券",
+    "category": "ticket",
+    "effect": "variation",
+    "icon": "🎟️",
+    "price": 5,
+    "description": "打开每周变奏局，用指定规则与牌面挑战本周固定牌序。",
+    "requireLevel": null,
+    "available": true
+  },
+  {
+    "id": "trial_ticket",
+    "name": "外观体验券",
+    "category": "ticket",
+    "effect": "trial",
+    "icon": "🎫",
+    "price": 5,
+    "description": "任选一个未拥有的牌面系列或卡背，在星图 → 解锁图鉴中选中后单局临时使用，不永久解锁。",
+    "requireLevel": null,
+    "available": true
+  },
+  {
+    "id": "bright_skin",
+    "name": "明亮皮肤",
+    "category": "skin",
+    "icon": "sun",
+    "price": 10,
+    "description": "明亮浅色的全站界面皮肤（首页、选牌、对局、星图与玩家面板）。购买后点击右上角玩家头像 →「我的配置」→「界面风格」，点「明亮」即可更换。",
+    "requireLevel": null,
+    "available": true
+  },
+  {
+    "id": "zodiac_series",
+    "name": "黄道十二宫",
+    "category": "series",
+    "target": "zodiac",
+    "icon": "♈",
+    "price": 120,
+    "description": "十二张深蓝星盘牌面，每宫一枚专属符号与主色。",
+    "requireLevel": null,
+    "available": true
+  },
+  {
+    "id": "zodiac_back",
+    "name": "黄道星盘",
+    "category": "back",
+    "target": "zodiac_wheel",
+    "icon": "🧭",
+    "price": 120,
+    "description": "外环十二宫徽记同盘，一张卡背看尽黄道十二宫。",
+    "requireLevel": null,
+    "available": true
+  },
+  {
+    "id": "shengxiao_series",
+    "name": "十二生肖",
+    "category": "series",
+    "target": "shengxiao",
+    "icon": "生肖",
+    "price": 120,
+    "description": "十二张墨玉青金整牌面，地支朱印配彩色生肖。图案：Microsoft Fluent Emoji Flat（MIT，© Microsoft Corporation）。",
+    "requireLevel": null,
+    "available": true
+  },
+  {
+    "id": "shengxiao_goat_back",
+    "name": "吉羊",
+    "category": "back",
+    "target": "shengxiao_goat",
+    "icon": "吉",
+    "price": 50,
+    "description": "中国红织锦底衬鎏金吉羊与「三阳开泰」，喜庆祥和。",
+    "requireLevel": null,
+    "available": true
+  },
+  {
+    "id": "mascot_sprite",
+    "name": "小星灵",
+    "category": "back",
+    "target": "mascot_star_sprite",
+    "icon": "星",
+    "price": 50,
+    "description": "点亮星盘的小星灵，把小星星捧在手心。",
+    "requireLevel": null,
+    "available": true
+  },
+  {
+    "id": "mascot_owl",
+    "name": "猫头鹰",
+    "category": "back",
+    "target": "mascot_memory_owl",
+    "icon": "猫",
+    "price": 50,
+    "description": "夜观星象的猫头鹰，静立星盘中央。",
+    "requireLevel": null,
+    "available": true
+  },
+  {
+    "id": "mascot_fox",
+    "name": "星狐",
+    "category": "back",
+    "target": "mascot_star_fox",
+    "icon": "狐",
+    "price": 50,
+    "description": "尾尖缀星的星狐，回望星盘深处。",
+    "requireLevel": null,
+    "available": true
+  },
+  {
+    "id": "mascot_bear",
+    "name": "星眠熊",
+    "category": "back",
+    "target": "mascot_star_bear",
+    "icon": "熊",
+    "price": 50,
+    "description": "抱着星光安睡的星眠熊，守着你的牌背。",
+    "requireLevel": null,
+    "available": true
+  },
+  {
+    "id": "back_sky_moon",
+    "name": "天象·月相",
+    "category": "back",
+    "target": "sky_moon",
+    "icon": "月",
+    "price": 90,
+    "description": "月相环缓缓转动、月晕明暗呼吸的动态牌背。",
+    "requireLevel": null,
+    "available": true
+  },
+  {
+    "id": "back_sky_eclipse",
+    "name": "天象·日蚀",
+    "category": "back",
+    "target": "sky_eclipse",
+    "icon": "蚀",
+    "price": 90,
+    "description": "暗日被金色日冕环抱，光环缓缓呼吸明灭的动态牌背。",
+    "requireLevel": null,
+    "available": true
+  },
+  {
+    "id": "back_sky_aurora",
+    "name": "天象·极光",
+    "category": "back",
+    "target": "sky_aurora",
+    "icon": "光",
+    "price": 90,
+    "description": "极光带在雪岭夜空缓缓流动的动态牌背。",
+    "requireLevel": null,
+    "available": true
+  },
+  {
+    "id": "back_sky_comet",
+    "name": "天象·彗星",
+    "category": "back",
+    "target": "sky_comet",
+    "icon": "彗",
+    "price": 90,
+    "description": "拖着长尾的彗星斜掠星海的动态牌背。",
+    "requireLevel": null,
+    "available": true
+  },
+  {
+    "id": "rock_bgm",
+    "name": "星轨巡游",
+    "category": "bgm",
+    "icon": "guitar",
+    "price": 60,
+    "description": "吉他、管风琴与萨克斯层层合奏的星律摇滚巡游曲。",
+    "requireLevel": null,
+    "available": true
+  },
+  {
+    "id": "storm_bgm",
+    "name": "星轨奔流",
+    "category": "bgm",
+    "icon": "guitar",
+    "price": 60,
+    "description": "双踩鼓点与铜管齐奏推进的星轨摇滚，高潮层层抬升。",
+    "requireLevel": null,
+    "available": true
+  },
+  {
+    "id": "tide_bgm",
+    "name": "星轨怒潮",
+    "category": "bgm",
+    "icon": "guitar",
+    "price": 60,
+    "description": "重鼓、失真电吉他与重型贝斯层层推进的渐进摇滚，开场鼓点过门后冲向高潮。",
+    "requireLevel": null,
+    "available": true
+  },
+  {
+    "id": "nocturne_bgm",
+    "name": "星穹夜曲",
+    "category": "bgm",
+    "icon": "piano",
+    "price": 60,
+    "description": "钢琴主奏与弦乐、大提琴、长笛、竖琴合奏的夜曲，终段铜管与定音鼓推至交响高潮。",
+    "requireLevel": null,
+    "available": true
+  }
+]

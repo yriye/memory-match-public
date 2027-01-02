@@ -1,0 +1,42 @@
+{
+  "shadow": {
+    "label": "暗影",
+    "rule": "memorize",
+    "params": {
+      "seconds": 0.5
+    },
+    "unlockLevel": "1-3"
+  },
+  "fog": {
+    "label": "迷雾",
+    "rule": "fog",
+    "params": {
+      "hideRatio": 0.3333333333333333
+    },
+    "unlockLevel": "1-4"
+  },
+  "mirror": {
+    "label": "镜像",
+    "rule": "mirror",
+    "params": {},
+    "unlockLevel": "1-4"
+  },
+  "swapCards": {
+    "label": "洗牌2",
+    "rule": "shuffle",
+    "params": {
+      "swap": "cards",
+      "markSwapped": true
+    },
+    "unlockLevel": "2-10"
+  },
+  "swapPairs": {
+    "label": "洗牌4",
+    "rule": "shuffle",
+    "params": {
+      "swap": "pairs",
+      "markSwapped": true
+    },
+    "unlockLevel": "3-2"
+  }
+}

@@ -1,0 +1,345 @@
+[
+  {
+    "id": "first_flip",
+    "family": "起步",
+    "name": "初次翻星",
+    "description": "完成第一局对局。",
+    "hint": "翻开第一张牌，旅程就开始了。",
+    "icon": "🌟",
+    "condition": {
+      "metric": "totalGames",
+      "op": "gte",
+      "value": 1
+    },
+    "stardustReward": 2
+  },
+  {
+    "id": "warming_up",
+    "family": "起步",
+    "name": "渐入佳境",
+    "description": "累计完成 5 局对局。",
+    "hint": "多翻几局，手感会慢慢热起来。",
+    "icon": "🌱",
+    "condition": {
+      "metric": "totalGames",
+      "op": "gte",
+      "value": 5
+    },
+    "stardustReward": 2
+  },
+  {
+    "id": "first_star",
+    "family": "起步",
+    "name": "首颗亮星",
+    "description": "首次通关任意一局对局。",
+    "hint": "把牌桌清空一次试试。",
+    "icon": "⭐",
+    "condition": {
+      "metric": "totalWins",
+      "op": "gte",
+      "value": 1
+    },
+    "stardustReward": 2
+  },
+  {
+    "id": "perfect_level",
+    "family": "起步",
+    "name": "圆满一关",
+    "description": "在一关星图关卡中拿到 3★。",
+    "hint": "挑一关简单的星图关卡，先熟悉牌位再冲三星。",
+    "icon": "🏅",
+    "condition": {
+      "metric": "roundLevelStars",
+      "op": "gte",
+      "value": 3
+    },
+    "stardustReward": 2
+  },
+  {
+    "id": "combo_warm",
+    "family": "手感",
+    "name": "连击渐热",
+    "description": "单局最高连击达到 5。",
+    "hint": "连续配对不失误，攒到 5 连击。",
+    "icon": "🔥",
+    "condition": {
+      "metric": "roundMaxCombo",
+      "op": "gte",
+      "value": 5
+    },
+    "stardustReward": 2
+  },
+  {
+    "id": "combo_flow",
+    "family": "手感",
+    "name": "行云流水",
+    "description": "单局最高连击达到 8。",
+    "hint": "让连击数再往上走一走。",
+    "icon": "💫",
+    "condition": {
+      "metric": "roundMaxCombo",
+      "op": "gte",
+      "value": 8
+    },
+    "stardustReward": 2
+  },
+  {
+    "id": "flawless",
+    "family": "手感",
+    "name": "一气呵成",
+    "description": "零失误、零超时通关一局。",
+    "hint": "记住每张牌的位置，尽量一次配对成功。",
+    "icon": "🎯",
+    "condition": {
+      "all": [
+        {
+          "metric": "roundWin",
+          "op": "eq",
+          "value": 1
+        },
+        {
+          "metric": "roundMistakes",
+          "op": "eq",
+          "value": 0
+        }
+      ]
+    },
+    "stardustReward": 2
+  },
+  {
+    "id": "rebound",
+    "family": "手感",
+    "name": "回锋",
+    "description": "在同一关从 1★ 提升到 3★。",
+    "hint": "有一颗星，值得回头再走一遍。",
+    "icon": "↩️",
+    "condition": {
+      "all": [
+        {
+          "metric": "roundLevelStars",
+          "op": "gte",
+          "value": 3
+        },
+        {
+          "metric": "roundPrevLevelStars",
+          "op": "eq",
+          "value": 1
+        }
+      ]
+    },
+    "stardustReward": 2,
+    "hidden": true
+  },
+  {
+    "id": "broad_view",
+    "family": "探索",
+    "name": "博观",
+    "description": "累计体验 6 款不同系列。",
+    "hint": "多换几套牌面，看看不同的风景。",
+    "icon": "🧭",
+    "condition": {
+      "metric": "seriesPlayedCount",
+      "op": "gte",
+      "value": 6
+    },
+    "stardustReward": 2
+  },
+  {
+    "id": "base_graduate",
+    "family": "探索",
+    "name": "基础毕业",
+    "description": "在全部 11 款基础系列中各通关至少一次。",
+    "hint": "去选牌页换着系列玩，把每一款都通关一次。",
+    "icon": "🎓",
+    "condition": {
+      "metric": "baseSeriesWonCount",
+      "op": "gte",
+      "value": 11
+    },
+    "stardustReward": 2
+  },
+  {
+    "id": "fog_breaker",
+    "family": "探索",
+    "name": "破雾",
+    "description": "首次带着任意变体通关一局。",
+    "hint": "在选牌页挑一个已解锁的变体开局并通关。",
+    "icon": "🌫️",
+    "condition": {
+      "metric": "variantWonCount",
+      "op": "gte",
+      "value": 1
+    },
+    "stardustReward": 2
+  },
+  {
+    "id": "variant_trials",
+    "family": "探索",
+    "name": "多变试炼",
+    "description": "在全部 5 个变体下各通关至少一次。",
+    "hint": "逐个挑选还没通关的变体，各通关一次。",
+    "icon": "🧪",
+    "condition": {
+      "metric": "variantWonCount",
+      "op": "gte",
+      "value": 5
+    },
+    "stardustReward": 2
+  },
+  {
+    "id": "high_climb",
+    "family": "探索",
+    "name": "登高",
+    "description": "在挑战难度下通关一局。",
+    "hint": "向更高难度的牌桌发起挑战。",
+    "icon": "⛰️",
+    "condition": {
+      "metric": "hardWins",
+      "op": "gte",
+      "value": 1
+    },
+    "stardustReward": 2
+  },
+  {
+    "id": "mirror_blind",
+    "family": "探索",
+    "name": "盲镜",
+    "description": "在挑战难度下带着镜像变体通关。",
+    "hint": "镜子里还藏着另一重考验。",
+    "icon": "🪞",
+    "condition": {
+      "all": [
+        {
+          "metric": "roundWin",
+          "op": "eq",
+          "value": 1
+        },
+        {
+          "metric": "roundVariants",
+          "op": "includes",
+          "value": "mirror"
+        },
+        {
+          "metric": "roundDifficulty",
+          "op": "eq",
+          "value": "hard"
+        }
+      ]
+    },
+    "stardustReward": 2,
+    "hidden": true
+  },
+  {
+    "id": "origin_perfect",
+    "family": "星图",
+    "name": "金牛座圆满",
+    "description": "「金牛座」章节全部关卡均达到 3★。",
+    "hint": "把金牛座的每一关都点亮到三颗星。",
+    "icon": "🌙",
+    "condition": {
+      "metric": "chapterStars.origin",
+      "op": "gte",
+      "value": 36
+    },
+    "stardustReward": 2
+  },
+  {
+    "id": "mirror_dome_perfect",
+    "family": "星图",
+    "name": "双子座圆满",
+    "description": "「双子座」章节全部关卡均达到 3★。",
+    "hint": "双子座的每一关，都值得三颗星。",
+    "icon": "💠",
+    "condition": {
+      "metric": "chapterStars.mirror_dome",
+      "op": "gte",
+      "value": 36
+    },
+    "stardustReward": 2
+  },
+  {
+    "id": "aries_perfect",
+    "family": "星图",
+    "name": "金羊毛圆满",
+    "description": "「白羊座」章节全部关卡均达到 3★。",
+    "hint": "让白羊座的星星全部亮起。",
+    "icon": "🌌",
+    "condition": {
+      "metric": "chapterStars.aries",
+      "op": "gte",
+      "value": 12
+    },
+    "stardustReward": 2
+  },
+  {
+    "id": "swift_star",
+    "family": "星图",
+    "name": "疾星",
+    "description": "在一关星图关卡中，剩余时间超过 60% 且拿到 3★。",
+    "hint": "快一点，再快一点，别让时间等太久。",
+    "icon": "⚡",
+    "condition": {
+      "all": [
+        {
+          "metric": "roundLevelStars",
+          "op": "gte",
+          "value": 3
+        },
+        {
+          "metric": "roundTimeLeftRatio",
+          "op": "gt",
+          "value": 0.6
+        }
+      ]
+    },
+    "stardustReward": 2,
+    "hidden": true
+  },
+  {
+    "id": "four_seasons_sound",
+    "family": "节令",
+    "name": "四季有声",
+    "description": "使用二十四节气系列完成至少一次配对。",
+    "hint": "倾听节气牌面上的声音。",
+    "icon": "🍃",
+    "condition": {
+      "all": [
+        {
+          "metric": "roundSeries",
+          "op": "eq",
+          "value": "solar"
+        },
+        {
+          "metric": "roundMatched",
+          "op": "gte",
+          "value": 1
+        }
+      ]
+    },
+    "stardustReward": 2
+  },
+  {
+    "id": "four_seasons_order",
+    "family": "节令",
+    "name": "四时有序",
+    "description": "使用二十四节气系列在星图关卡中拿到 3★。",
+    "hint": "四季轮转，总有一个顺序值得记住。",
+    "icon": "🌾",
+    "condition": {
+      "all": [
+        {
+          "metric": "roundSeries",
+          "op": "eq",
+          "value": "solar"
+        },
+        {
+          "metric": "roundLevelStars",
+          "op": "gte",
+          "value": 3
+        }
+      ]
+    },
+    "stardustReward": 2,
+    "hidden": true
+  }
+]

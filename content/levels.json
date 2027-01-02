@@ -1,0 +1,1004 @@
+{
+  "chapters": [
+    {
+      "key": "aries",
+      "name": "白羊座",
+      "order": 1,
+      "constellation": {
+        "zodiac": 1,
+        "latin": "Aries",
+        "glyph": "♈",
+        "tagline": "黄道第一宫 · 金羊毛的起点",
+        "stars": [
+          {
+            "id": "bharani",
+            "label": "胃宿三",
+            "name": "Bharani · 41 Ari",
+            "ra": 42.496,
+            "dec": 27.2605,
+            "mag": 3.61,
+            "x": 26.34,
+            "y": 77.92
+          },
+          {
+            "id": "hamal",
+            "label": "娄宿三",
+            "name": "Hamal · α Ari",
+            "ra": 31.7934,
+            "dec": 23.4624,
+            "mag": 2.01,
+            "x": 54.61,
+            "y": 29.43
+          },
+          {
+            "id": "sheratan",
+            "label": "娄宿一",
+            "name": "Sheratan · β Ari",
+            "ra": 28.66,
+            "dec": 20.808,
+            "mag": 2.64,
+            "x": 68.33,
+            "y": 17.38
+          },
+          {
+            "id": "mesarthim",
+            "label": "娄宿二",
+            "name": "Mesarthim · γ Ari",
+            "ra": 28.3826,
+            "dec": 19.2939,
+            "mag": 3.88,
+            "x": 74.37,
+            "y": 18.84
+          }
+        ],
+        "lines": [
+          [
+            "bharani",
+            "hamal"
+          ],
+          [
+            "hamal",
+            "sheratan"
+          ],
+          [
+            "sheratan",
+            "mesarthim"
+          ]
+        ],
+        "figure": {
+          "stars": [],
+          "labels": [
+            {
+              "id": "hamal",
+              "dx": -3,
+              "dy": 1
+            },
+            {
+              "id": "sheratan",
+              "dx": -2.5,
+              "dy": -8
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "origin",
+      "name": "金牛座",
+      "order": 2,
+      "constellation": {
+        "zodiac": 2,
+        "latin": "Taurus",
+        "glyph": "♉",
+        "tagline": "黄道第二宫 · 爱奔跑的小牛",
+        "stars": [
+          {
+            "id": "elnath",
+            "label": "五车五",
+            "name": "Elnath · β Tau",
+            "ra": 81.573,
+            "dec": 28.6075,
+            "mag": 1.65,
+            "x": 29.96,
+            "y": 15.01
+          },
+          {
+            "id": "ain",
+            "label": "毕宿一",
+            "name": "Ain · ε Tau",
+            "ra": 67.1542,
+            "dec": 19.1804,
+            "mag": 3.53,
+            "x": 49.56,
+            "y": 40.09
+          },
+          {
+            "id": "delta_tau",
+            "label": "毕宿三",
+            "name": "Secunda Hyadum · δ Tau",
+            "ra": 65.7337,
+            "dec": 17.5425,
+            "mag": 3.77,
+            "x": 51.61,
+            "y": 44.13
+          },
+          {
+            "id": "gamma_tau",
+            "label": "毕宿四",
+            "name": "Hyadum I · γ Tau",
+            "ra": 64.9483,
+            "dec": 15.6276,
+            "mag": 3.65,
+            "x": 52.77,
+            "y": 48.85
+          },
+          {
+            "id": "theta2_tau",
+            "label": "毕宿增十三",
+            "name": "θ² Tau",
+            "ra": 67.1656,
+            "dec": 15.8709,
+            "mag": 3.4,
+            "x": 49.51,
+            "y": 48.25
+          },
+          {
+            "id": "aldebaran",
+            "label": "毕宿五",
+            "name": "Aldebaran · α Tau",
+            "ra": 68.9802,
+            "dec": 16.5093,
+            "mag": 0.87,
+            "x": 46.86,
+            "y": 46.64
+          },
+          {
+            "id": "tianguan",
+            "label": "天关",
+            "name": "Tianguan · ζ Tau",
+            "ra": 84.4112,
+            "dec": 21.1425,
+            "mag": 2.97,
+            "x": 24.75,
+            "y": 33.12
+          },
+          {
+            "id": "lambda_tau",
+            "label": "毕宿八",
+            "name": "λ Tau",
+            "ra": 60.1701,
+            "dec": 12.4903,
+            "mag": 3.41,
+            "x": 59.96,
+            "y": 56.39
+          },
+          {
+            "id": "xi_tau",
+            "label": "天廪三",
+            "name": "ξ Tau",
+            "ra": 51.7923,
+            "dec": 9.7327,
+            "mag": 3.73,
+            "x": 72.82,
+            "y": 62.39
+          },
+          {
+            "id": "nu_tau",
+            "label": "毕宿增三",
+            "name": "ν Tau",
+            "ra": 60.7891,
+            "dec": 5.9893,
+            "mag": 3.91,
+            "x": 59.24,
+            "y": 72.55
+          },
+          {
+            "id": "omicron_tau",
+            "label": "天廪四",
+            "name": "ο Tau",
+            "ra": 51.2033,
+            "dec": 9.0289,
+            "mag": 3.61,
+            "x": 73.79,
+            "y": 64.08
+          },
+          {
+            "id": "ten_tau",
+            "label": "天囷增十五",
+            "name": "10 Tau",
+            "ra": 54.2183,
+            "dec": 0.4017,
+            "mag": 4.29,
+            "x": 69.68,
+            "y": 86.16
+          }
+        ],
+        "lines": [
+          [
+            "tianguan",
+            "aldebaran"
+          ],
+          [
+            "aldebaran",
+            "theta2_tau"
+          ],
+          [
+            "theta2_tau",
+            "gamma_tau"
+          ],
+          [
+            "gamma_tau",
+            "delta_tau"
+          ],
+          [
+            "delta_tau",
+            "ain"
+          ],
+          [
+            "ain",
+            "elnath"
+          ],
+          [
+            "gamma_tau",
+            "lambda_tau"
+          ],
+          [
+            "lambda_tau",
+            "xi_tau"
+          ],
+          [
+            "xi_tau",
+            "nu_tau"
+          ],
+          [
+            "xi_tau",
+            "omicron_tau"
+          ],
+          [
+            "omicron_tau",
+            "ten_tau"
+          ]
+        ],
+        "figure": {
+          "stars": [],
+          "labels": [
+            {
+              "id": "aldebaran",
+              "dx": -2.6,
+              "dy": 1
+            },
+            {
+              "id": "elnath",
+              "dx": 2,
+              "dy": 2.2
+            }
+          ],
+          "cluster": {
+            "x": 63.99,
+            "y": 27.33,
+            "r": 2.93,
+            "label": "Pleiades"
+          }
+        }
+      }
+    },
+    {
+      "key": "mirror_dome",
+      "name": "双子座",
+      "order": 3,
+      "constellation": {
+        "zodiac": 3,
+        "latin": "Gemini",
+        "glyph": "♊",
+        "tagline": "黄道第三宫 · 并肩的好朋友",
+        "stars": [
+          {
+            "id": "propus",
+            "label": "钺",
+            "name": "Propus · η Gem",
+            "ra": 93.7194,
+            "dec": 22.5068,
+            "mag": 3.31,
+            "x": 57.52,
+            "y": 88.19
+          },
+          {
+            "id": "tejat",
+            "label": "井宿一",
+            "name": "Tejat · μ Gem",
+            "ra": 95.7401,
+            "dec": 22.5136,
+            "mag": 2.87,
+            "x": 55.23,
+            "y": 82.88
+          },
+          {
+            "id": "mebsuta",
+            "label": "井宿五",
+            "name": "Mebsuta · ε Gem",
+            "ra": 100.983,
+            "dec": 25.1311,
+            "mag": 3.06,
+            "x": 54.18,
+            "y": 64.09
+          },
+          {
+            "id": "tau_gem",
+            "label": "五诸侯二",
+            "name": "τ Gem",
+            "ra": 107.7849,
+            "dec": 30.2452,
+            "mag": 4.41,
+            "x": 56.84,
+            "y": 37.21
+          },
+          {
+            "id": "castor",
+            "label": "北河二",
+            "name": "Castor · α Gem",
+            "ra": 113.6494,
+            "dec": 31.8883,
+            "mag": 1.58,
+            "x": 54.83,
+            "y": 19.21
+          },
+          {
+            "id": "pollux",
+            "label": "北河三",
+            "name": "Pollux · β Gem",
+            "ra": 116.329,
+            "dec": 28.0262,
+            "mag": 1.16,
+            "x": 45.16,
+            "y": 17.96
+          },
+          {
+            "id": "upsilon_gem",
+            "label": "五诸侯四",
+            "name": "υ Gem",
+            "ra": 113.9806,
+            "dec": 26.8957,
+            "mag": 4.06,
+            "x": 44.99,
+            "y": 26.18
+          },
+          {
+            "id": "wasat",
+            "label": "天樽二",
+            "name": "Wasat · δ Gem",
+            "ra": 110.0307,
+            "dec": 21.9823,
+            "mag": 3.5,
+            "x": 39.33,
+            "y": 45.12
+          },
+          {
+            "id": "lambda_gem",
+            "label": "井宿八",
+            "name": "λ Gem",
+            "ra": 109.5232,
+            "dec": 16.5404,
+            "mag": 3.58,
+            "x": 29.65,
+            "y": 55.74
+          },
+          {
+            "id": "zeta_gem",
+            "label": "井宿七",
+            "name": "Mekbuda · ζ Gem",
+            "ra": 106.0272,
+            "dec": 20.5703,
+            "mag": 4.01,
+            "x": 40.68,
+            "y": 58.69
+          },
+          {
+            "id": "alhena",
+            "label": "井宿三",
+            "name": "Alhena · γ Gem",
+            "ra": 99.4279,
+            "dec": 16.3993,
+            "mag": 1.93,
+            "x": 40.15,
+            "y": 84.65
+          },
+          {
+            "id": "alzirr",
+            "label": "井宿四",
+            "name": "Alzirr · ξ Gem",
+            "ra": 101.3224,
+            "dec": 12.8956,
+            "mag": 3.35,
+            "x": 31.66,
+            "y": 85.84
+          }
+        ],
+        "lines": [
+          [
+            "propus",
+            "tejat"
+          ],
+          [
+            "tejat",
+            "mebsuta"
+          ],
+          [
+            "mebsuta",
+            "tau_gem"
+          ],
+          [
+            "tau_gem",
+            "castor"
+          ],
+          [
+            "castor",
+            "pollux"
+          ],
+          [
+            "pollux",
+            "upsilon_gem"
+          ],
+          [
+            "upsilon_gem",
+            "wasat"
+          ],
+          [
+            "wasat",
+            "zeta_gem"
+          ],
+          [
+            "zeta_gem",
+            "alhena"
+          ],
+          [
+            "alhena",
+            "alzirr"
+          ],
+          [
+            "wasat",
+            "lambda_gem"
+          ]
+        ],
+        "figure": {
+          "stars": [],
+          "labels": [
+            {
+              "id": "pollux",
+              "dx": -2.2,
+              "dy": 1.2
+            },
+            {
+              "id": "castor",
+              "dx": 1.8,
+              "dy": 2.8
+            },
+            {
+              "id": "alhena",
+              "dx": 2.2,
+              "dy": 1.2
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "levels": [
+    {
+      "key": "1-1",
+      "chapter": "aries",
+      "order": 1,
+      "name": "微光初醒",
+      "seed": 3961,
+      "difficulty": "easy",
+      "variants": [],
+      "star2": 169,
+      "star3": 184
+    },
+    {
+      "key": "1-2",
+      "chapter": "aries",
+      "order": 2,
+      "name": "角尖微芒",
+      "seed": 3962,
+      "difficulty": "easy",
+      "variants": [],
+      "tuning": {
+        "round": 55
+      },
+      "star2": 168,
+      "star3": 182
+    },
+    {
+      "key": "1-3",
+      "chapter": "aries",
+      "order": 3,
+      "name": "羊毛轻拂",
+      "seed": 3963,
+      "difficulty": "easy",
+      "variants": [
+        "shadow"
+      ],
+      "tuning": {
+        "round": 58
+      },
+      "star2": 169,
+      "star3": 183
+    },
+    {
+      "key": "1-4",
+      "chapter": "aries",
+      "order": 4,
+      "name": "星尘漫步",
+      "seed": 3964,
+      "difficulty": "easy",
+      "variants": [
+        "fog",
+        "mirror"
+      ],
+      "tuning": {
+        "round": 56
+      },
+      "star2": 168,
+      "star3": 182
+    },
+    {
+      "key": "2-1",
+      "chapter": "origin",
+      "order": 1,
+      "name": "初翻星牌",
+      "seed": 3901,
+      "difficulty": "easy",
+      "variants": [],
+      "tuning": {
+        "round": 52,
+        "maxMistakes": 6
+      },
+      "star2": 167,
+      "star3": 180
+    },
+    {
+      "key": "2-2",
+      "chapter": "origin",
+      "order": 2,
+      "name": "微光成对",
+      "seed": 3902,
+      "difficulty": "easy",
+      "variants": [
+        "mirror"
+      ],
+      "tuning": {
+        "round": 52,
+        "maxMistakes": 6
+      },
+      "star2": 167,
+      "star3": 180
+    },
+    {
+      "key": "2-3",
+      "chapter": "origin",
+      "order": 3,
+      "name": "薄雾初笼",
+      "seed": 3903,
+      "difficulty": "easy",
+      "variants": [
+        "fog"
+      ],
+      "tuning": {
+        "round": 50,
+        "maxMistakes": 5
+      },
+      "star2": 167,
+      "star3": 179
+    },
+    {
+      "key": "2-4",
+      "chapter": "origin",
+      "order": 4,
+      "name": "薄雾藏星",
+      "seed": 3904,
+      "difficulty": "easy",
+      "variants": [
+        "mirror",
+        "fog"
+      ],
+      "tuning": {
+        "round": 48,
+        "maxMistakes": 5
+      },
+      "star2": 166,
+      "star3": 178
+    },
+    {
+      "key": "2-5",
+      "chapter": "origin",
+      "order": 5,
+      "name": "标准起步",
+      "seed": 3905,
+      "difficulty": "normal",
+      "variants": [],
+      "tuning": {
+        "round": 88,
+        "maxMistakes": 4
+      },
+      "star2": 238,
+      "star3": 260
+    },
+    {
+      "key": "2-6",
+      "chapter": "origin",
+      "order": 6,
+      "name": "连击练习",
+      "seed": 3906,
+      "difficulty": "normal",
+      "variants": [],
+      "tuning": {
+        "round": 80,
+        "maxMistakes": 3
+      },
+      "star2": 236,
+      "star3": 256
+    },
+    {
+      "key": "2-7",
+      "chapter": "origin",
+      "order": 7,
+      "name": "镜中寻对",
+      "seed": 3907,
+      "difficulty": "normal",
+      "variants": [
+        "mirror"
+      ],
+      "tuning": {
+        "round": 82,
+        "maxMistakes": 3
+      },
+      "star2": 237,
+      "star3": 257
+    },
+    {
+      "key": "2-8",
+      "chapter": "origin",
+      "order": 8,
+      "name": "雾里看星",
+      "seed": 3908,
+      "difficulty": "normal",
+      "variants": [
+        "fog"
+      ],
+      "tuning": {
+        "round": 80,
+        "maxMistakes": 5
+      },
+      "star2": 236,
+      "star3": 256
+    },
+    {
+      "key": "2-9",
+      "chapter": "origin",
+      "order": 9,
+      "name": "雾锁星移",
+      "seed": 3909,
+      "difficulty": "normal",
+      "variants": [
+        "fog"
+      ],
+      "tuning": {
+        "memorize": 5,
+        "round": 78,
+        "maxMistakes": 5
+      },
+      "star2": 236,
+      "star3": 255
+    },
+    {
+      "key": "2-10",
+      "chapter": "origin",
+      "order": 10,
+      "name": "换单初试",
+      "seed": 3910,
+      "difficulty": "normal",
+      "variants": [
+        "swapCards"
+      ],
+      "tuning": {
+        "memorize": 5,
+        "round": 76,
+        "maxMistakes": 4
+      },
+      "star2": 235,
+      "star3": 254
+    },
+    {
+      "key": "2-11",
+      "chapter": "origin",
+      "order": 11,
+      "name": "金辉漫野",
+      "seed": 3921,
+      "difficulty": "normal",
+      "variants": [
+        "swapCards"
+      ],
+      "tuning": {
+        "memorize": 5,
+        "round": 74,
+        "maxMistakes": 4
+      },
+      "star2": 235,
+      "star3": 253
+    },
+    {
+      "key": "2-12",
+      "chapter": "origin",
+      "order": 12,
+      "name": "星海归航",
+      "seed": 3922,
+      "difficulty": "normal",
+      "variants": [
+        "swapCards",
+        "mirror"
+      ],
+      "tuning": {
+        "memorize": 5,
+        "round": 72,
+        "maxMistakes": 4
+      },
+      "star2": 234,
+      "star3": 252
+    },
+    {
+      "key": "3-1",
+      "chapter": "mirror_dome",
+      "order": 1,
+      "name": "镜穹之门",
+      "seed": 3911,
+      "difficulty": "normal",
+      "variants": [
+        "fog",
+        "mirror"
+      ],
+      "tuning": {
+        "memorize": 5,
+        "round": 70,
+        "maxMistakes": 5
+      },
+      "star2": 234,
+      "star3": 251
+    },
+    {
+      "key": "3-2",
+      "chapter": "mirror_dome",
+      "order": 2,
+      "name": "换对初试",
+      "seed": 3912,
+      "difficulty": "normal",
+      "variants": [
+        "swapPairs"
+      ],
+      "tuning": {
+        "memorize": 5,
+        "round": 68,
+        "maxMistakes": 5
+      },
+      "star2": 233,
+      "star3": 250
+    },
+    {
+      "key": "3-3",
+      "chapter": "mirror_dome",
+      "order": 3,
+      "name": "镜影换对",
+      "seed": 3913,
+      "difficulty": "normal",
+      "variants": [
+        "swapPairs",
+        "mirror"
+      ],
+      "tuning": {
+        "memorize": 5,
+        "round": 68,
+        "maxMistakes": 5
+      },
+      "star2": 233,
+      "star3": 250
+    },
+    {
+      "key": "3-4",
+      "chapter": "mirror_dome",
+      "order": 4,
+      "name": "换对回廊",
+      "seed": 3914,
+      "difficulty": "normal",
+      "variants": [
+        "swapPairs"
+      ],
+      "tuning": {
+        "memorize": 5,
+        "round": 66,
+        "maxMistakes": 4
+      },
+      "star2": 233,
+      "star3": 249
+    },
+    {
+      "key": "3-5",
+      "chapter": "mirror_dome",
+      "order": 5,
+      "name": "挑战启幕",
+      "seed": 3915,
+      "difficulty": "hard",
+      "variants": [],
+      "tuning": {
+        "memorize": 7,
+        "round": 104,
+        "maxMistakes": 5
+      },
+      "star2": 304,
+      "star3": 330
+    },
+    {
+      "key": "3-6",
+      "chapter": "mirror_dome",
+      "order": 6,
+      "name": "镜面双生",
+      "seed": 3916,
+      "difficulty": "hard",
+      "variants": [
+        "mirror"
+      ],
+      "tuning": {
+        "memorize": 7,
+        "round": 98,
+        "maxMistakes": 5
+      },
+      "star2": 303,
+      "star3": 327
+    },
+    {
+      "key": "3-7",
+      "chapter": "mirror_dome",
+      "order": 7,
+      "name": "单牌错位",
+      "seed": 3917,
+      "difficulty": "hard",
+      "variants": [
+        "swapCards"
+      ],
+      "tuning": {
+        "memorize": 7,
+        "round": 96,
+        "maxMistakes": 5
+      },
+      "star2": 302,
+      "star3": 326
+    },
+    {
+      "key": "3-8",
+      "chapter": "mirror_dome",
+      "order": 8,
+      "name": "雾中挑战",
+      "seed": 3918,
+      "difficulty": "hard",
+      "variants": [
+        "fog"
+      ],
+      "tuning": {
+        "memorize": 7,
+        "round": 94,
+        "maxMistakes": 6
+      },
+      "star2": 302,
+      "star3": 325
+    },
+    {
+      "key": "3-9",
+      "chapter": "mirror_dome",
+      "order": 9,
+      "name": "错位镜影",
+      "seed": 3919,
+      "difficulty": "hard",
+      "variants": [
+        "swapCards",
+        "mirror"
+      ],
+      "tuning": {
+        "memorize": 7,
+        "round": 92,
+        "maxMistakes": 6
+      },
+      "star2": 301,
+      "star3": 324
+    },
+    {
+      "key": "3-10",
+      "chapter": "mirror_dome",
+      "order": 10,
+      "name": "镜中换对",
+      "seed": 3920,
+      "difficulty": "hard",
+      "variants": [
+        "swapPairs",
+        "mirror"
+      ],
+      "tuning": {
+        "memorize": 7,
+        "round": 90,
+        "maxMistakes": 6
+      },
+      "star2": 301,
+      "star3": 323
+    },
+    {
+      "key": "3-11",
+      "chapter": "mirror_dome",
+      "order": 11,
+      "name": "星穹之巅",
+      "seed": 3923,
+      "difficulty": "hard",
+      "variants": [
+        "fog",
+        "mirror"
+      ],
+      "tuning": {
+        "memorize": 6,
+        "round": 86,
+        "maxMistakes": 7
+      },
+      "star2": 300,
+      "star3": 321
+    },
+    {
+      "key": "3-12",
+      "chapter": "mirror_dome",
+      "order": 12,
+      "name": "双生终章",
+      "seed": 3924,
+      "difficulty": "hard",
+      "variants": [
+        "swapPairs",
+        "mirror"
+      ],
+      "tuning": {
+        "memorize": 6,
+        "round": 80,
+        "maxMistakes": 6
+      },
+      "star2": 298,
+      "star3": 318
+    }
+  ],
+  "milestones": [
+    {
+      "stars": 10,
+      "title": "first_light",
+      "name": "初光行者",
+      "text": "点亮第一颗星，星图为你展开。"
+    },
+    {
+      "stars": 25,
+      "title": "mirror_walker",
+      "name": "镜穹旅人",
+      "text": "走过镜穹回廊，解锁奖励卡背「星霜」。",
+      "rewardBack": "star_frost"
+    },
+    {
+      "stars": 45,
+      "title": "fog_breaker",
+      "name": "破雾领航",
+      "text": "穿过迷雾星带，解锁奖励卡背「余烬」。",
+      "rewardBack": "ember_wing"
+    },
+    {
+      "stars": 70,
+      "title": "star_warden",
+      "name": "星穹守望",
+      "text": "星图大半已亮，守望属于你的夜空。"
+    },
+    {
+      "stars": 84,
+      "title": "star_sovereign",
+      "name": "星海主宰",
+      "text": "点亮全部 84 颗星，解锁奖励卡背「星冕」。",
+      "rewardBack": "star_crown"
+    }
+  ]
+}

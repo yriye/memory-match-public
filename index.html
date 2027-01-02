@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>超级翻翻乐 · 翻牌配对</title>
+<script>try{if(new URLSearchParams(location.search).has('room'))document.documentElement.dataset.roomEntry='1'}catch(e){}</script>
+<!--
+  牌面素材: Twemoji (CC-BY 4.0) https://github.com/jdecked/twemoji
+  牌面素材: Game-icons.net (CC BY 3.0) https://game-icons.net
+  作者: Lorc, Delapouite, Badges, Sbed, Caro Asercion (https://game-icons.net/about.html#authors)
+  黄道十二宫牌面/通用牌背「黄道星盘」/十二宫专属牌背星座徽记: Game-icons.net「Aries…Pisces」by Delapouite (CC BY 3.0)
+  黄道十二宫牌面、通用牌背与十二宫专属牌背为程序化自绘 SVG (content/art/zodiac.json 与 content/backs.json)
+  汉字字形: hanzi-glyphs (CC0-1.0 / OFL-1.1) https://github.com/zhouyongh/hanzi-glyphs
+  麻将牌面: FluffyStuff/riichi-mahjong-tiles (公有领域 CC0-1.0) https://github.com/FluffyStuff/riichi-mahjong-tiles
+  许可全文见 content/LICENSES-hanzi-glyphs.md
+  牌背/抽象几何: 程序生成 SVG(content/backs.json 与 content/abstract-art.json,无版权负担)
+  系列扩展法: 向 content/ 图案资产追加条目 + 向 series.json 追加清单条目即可,无止境扩展
+-->
+<link rel="stylesheet" href="./ui/style.css"/>
+<!-- 首屏并行预载：折叠 ES 模块瀑布；清单随 HTML 立即发起，默认系列图案由启动脚本按已解锁档案按需加载 -->
+<link rel="modulepreload" href="./ui/main.js"/>
+<link rel="modulepreload" href="./ui/app.js"/>
+<link rel="modulepreload" href="./ui/anim/effects.js"/>
+<link rel="modulepreload" href="./ui/juice/juice.js"/>
+<link rel="modulepreload" href="./ui/render/art.js"/>
+<link rel="modulepreload" href="./ui/render/board.js"/>
+<link rel="modulepreload" href="./ui/render/html.js"/>
+<link rel="modulepreload" href="./ui/render/hud.js"/>
+<link rel="modulepreload" href="./ui/render/look.js"/>
+<link rel="modulepreload" href="./ui/render/menu.js"/>
+<link rel="modulepreload" href="./ui/render/result.js"/>
+<link rel="modulepreload" href="./ui/render/starmap.js"/>
+<link rel="modulepreload" href="./ui/challenge.js"/>
+<link rel="modulepreload" href="./ui/clipboard.js"/>
+<link rel="modulepreload" href="./ui/qr.js"/>
+<link rel="modulepreload" href="./ui/invite.js"/>
+<link rel="modulepreload" href="./ui/scenes/memorize.js"/>
+<link rel="modulepreload" href="./ui/scenes/menu-demo.js"/>
+<link rel="modulepreload" href="./ui/scenes/menu.js"/>
+<link rel="modulepreload" href="./ui/scenes/profile-code.js"/>
+<link rel="modulepreload" href="./ui/scenes/room.js"/>
+<link rel="modulepreload" href="./ui/scenes/play.js"/>
+<link rel="modulepreload" href="./ui/scenes/result.js"/>
+<link rel="modulepreload" href="./ui/sfx/audio.js"/>
+<link rel="modulepreload" href="./ui/sfx/soundscape.js"/>
+<link rel="modulepreload" href="./ui/sfx/solar.js"/>
+<link rel="modulepreload" href="./core/rng.js"/>
+<link rel="modulepreload" href="./core/rules.js"/>
+<link rel="modulepreload" href="./core/scoring.js"/>
+<link rel="modulepreload" href="./core/shuffle.js"/>
+<link rel="modulepreload" href="./core/state.js"/>
+<link rel="modulepreload" href="./platform/account.js"/>
+<link rel="modulepreload" href="./platform/asset.js"/>
+<link rel="modulepreload" href="./platform/storage.js"/>
+<link rel="modulepreload" href="./platform/profile-sync.js"/>
+<link rel="modulepreload" href="./platform/room.js"/>
+<link rel="modulepreload" href="./platform/telemetry.js"/>
+<link rel="modulepreload" href="./content/browser-loader.js"/>
+<link rel="modulepreload" href="./content/loader.js"/>
+<link rel="preload" href="./content/difficulties.json" as="fetch" crossorigin/>
+<link rel="preload" href="./content/series.json" as="fetch" crossorigin/>
+<link rel="preload" href="./content/backs.json" as="fetch" crossorigin/>
+<link rel="preload" href="./content/styles.json" as="fetch" crossorigin/>
+<link rel="preload" href="./content/variants.json" as="fetch" crossorigin/>
+</head>
+<body data-back="star">
+
+<header id="hud" class="hud hidden">
+  <div class="hcell time"><span class="hlab">⏱</span><b id="tval">90</b><i>s</i></div>
+  <div class="hcell score"><span class="hlab">分</span><b id="sval">0</b></div>
+  <div class="hcell combo"><span class="hlab">🔥<span class="cword">连击</span></span><b id="cval">-</b></div>
+  <div class="hcell steps"><span class="hlab">步</span><b id="aval">0</b></div>
+  <div id="hMistakes" class="hcell mistakes hidden" aria-label=""><span class="hlab">失误</span> <b id="mval">0/0</b></div>
+  <div id="ringWrap" class="hidden"><svg viewBox="0 0 36 36"><circle class="rbg" cx="18" cy="18" r="15.5"/><circle id="ringFg" class="rfg" cx="18" cy="18" r="15.5"/></svg></div>
+</header>
+
+<!-- 联机对局局中：对手状态条（仅状态无分数）与连接/重试提示（0102） -->
+<div id="roomRoundBar" class="room-round-bar hidden">
+  <div id="roomOpponents" class="room-opponents" role="status" aria-live="polite" aria-label="对局成员状态"></div>
+  <p id="roomRoundMsg" class="room-round-msg hidden" role="status" aria-live="polite"></p>
+  <button id="roomRoundRetryBtn" class="room-btn room-round-retry hidden" type="button">重试</button>
+</div>
+<!-- 联机对局本人已完成：大号等待进度面板（仅完成后显示，局中隐藏不干扰） -->
+<div id="roomWaitPanel" class="room-wait-panel hidden" role="status" aria-live="polite" aria-label="其他玩家进度">
+  <div class="room-wait-card">
+    <p class="room-wait-kicker">你已完成本局</p>
+    <h3 id="roomWaitTitle" class="room-wait-title">等待其他玩家完成</h3>
+    <p id="roomWaitSelf" class="room-wait-self hidden"></p>
+    <div id="roomWaitList" class="room-wait-list"></div>
+  </div>
+</div>
+<!-- 3 秒倒数：期间牌桌只显示牌背且禁点（0102） -->
+<div id="roomCountdown" class="room-countdown hidden" role="status" aria-live="assertive" aria-atomic="true" aria-label="联机对局倒计时">
+  <div id="roomCountdownNum" class="room-countdown-num"></div>
+</div>
+
+<div class="wrap">
+  <div class="board" id="board"></div>
+  <!-- 庆祝页：停留在原界面，牌局下方展示概览与三个按钮；详情按需弹窗 -->
+  <div id="resultDock" class="result-dock hidden" role="region" aria-label="本局结算">
+    <div class="rd-head">
+      <h2 id="rTitle">🎉 完美通关！</h2>
+      <div class="stars" id="rStars"></div>
+      <div class="best-notice hidden" id="rBest" role="status" aria-live="polite"></div>
+    </div>
+    <div class="rd-body">
+      <div class="rd-summary" id="rSummary"></div>
+      <p id="rLevelNote" class="rd-level-note hidden"></p>
+      <div id="rLevelStar" class="rd-star-card hidden" role="status" aria-live="polite"></div>
+      <div id="rHarvest" class="rd-harvest hidden" role="status" aria-live="polite">
+        <span id="rHarvestDust" class="rh-dust"></span>
+        <span id="rHarvestAch" class="rh-badges"></span>
+        <span id="rHarvestBalance" class="rh-balance hidden"></span>
+        <span id="rHarvestNote" class="rh-note hidden"></span>
+      </div>
+      <button id="rVariationShopBtn" class="rh-link variation-shop hidden" type="button">去星尘商店</button>
+      <div id="resultChallengeSlot" class="result-challenge-slot">
+        <div id="rChallenge" class="ch-panel hidden" role="region" aria-label="好友挑战">
+          <p id="rChallengeMsg" class="ch-msg"></p>
+          <p id="rChallengeDiffs" class="ch-diffs"></p>
+          <div class="ch-actions">
+            <button id="rChallengeCopyBtn" class="ch-btn hidden" type="button">复制挑战链接</button>
+            <div id="rChallengeQrSlot" class="ch-qr-slot"></div>
+          </div>
+          <p id="rChallengeCopyMsg" class="ch-copy-msg" role="status" aria-live="polite"></p>
+          <div id="rChallengeManual" class="ch-manual hidden"></div>
+          <input id="rChallengeLink" class="ch-link-text hidden" type="text" readonly aria-label="挑战链接"/>
+        </div>
+      </div>
+      <div class="result-actions">
+        <button id="againBtn" class="icon-act pri" type="button" title="再来一局" aria-label="再来一局">↻</button>
+        <button id="detailBtn" class="icon-act detail-act" type="button" title="查看详情" aria-expanded="false"><span aria-hidden="true">📋</span> <span id="detailLabel">详情</span></button>
+        <button id="menuBtn" class="icon-act" type="button" title="返回菜单" aria-label="返回菜单">←</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 持续飘落彩纸（当前页面，关闭/再来一局/返回菜单即清空） -->
+<div id="cfLayer" class="ccf-layer" aria-hidden="true"></div>
+
+<!-- 详情弹窗：计分明细 + 本机 Top10 -->
+<div id="result" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="rDetailTitle">
+  <div class="panel result-panel">
+    <button id="detailCloseBtn" class="modal-x" type="button" title="关闭详情" aria-label="关闭详情">✕</button>
+    <h2 id="rDetailTitle">本局详情</h2>
+    <div class="stats" id="rStats"></div>
+    <div class="bdetail" id="rDetail"></div>
+    <h3 id="rBoardTitle">排行榜</h3>
+    <div class="result-board-wrap"><table class="board-t" id="rBoard"></table></div>
+  </div>
+</div>
+
+<!-- 星图关卡通关专用奖励界面：祝贺 + 奖励突出展示，明细按需点开 #result -->
+<div id="levelReward" class="level-reward hidden" role="dialog" aria-modal="true" aria-labelledby="lrTitle">
+  <div class="lr-card">
+    <p id="lrKicker" class="lr-kicker"></p>
+    <h2 id="lrTitle" class="lr-title">恭喜通关！</h2>
+    <p id="lrLevel" class="lr-level"></p>
+    <div id="lrStars" class="stars lr-stars" aria-hidden="true"></div>
+    <p id="lrBest" class="best-notice lr-best hidden" role="status" aria-live="polite"></p>
+    <div id="lrRewards" class="lr-rewards"></div>
+    <p id="lrNote" class="lr-note hidden" role="status" aria-live="polite"></p>
+    <div id="levelRewardChallenge" class="lr-challenge-slot"></div>
+    <div class="lr-actions">
+      <button id="lrNextBtn" class="lr-btn pri" type="button"></button>
+      <button id="lrDetailBtn" class="lr-btn" type="button" aria-expanded="false" aria-controls="result" title="查看明细">查看明细</button>
+      <button id="lrAgainBtn" class="lr-btn" type="button" title="再来一局" aria-label="再来一局">↻ 再来一局</button>
+      <button id="lrMapBtn" class="lr-btn" type="button" title="返回星图" aria-label="返回星图">← 返回星图</button>
+    </div>
+  </div>
+</div>
+
+<!-- 星图关卡开始前确认：突出约束限制，奖励小字 -->
+<div id="levelStartLayer" class="notice-modal level-start hidden" role="dialog" aria-modal="true" aria-labelledby="levelStartTitle">
+  <div class="notice-card level-start-card">
+    <button id="levelStartCloseBtn" class="modal-x" type="button" title="取消" aria-label="取消并关闭">✕</button>
+    <p id="levelStartKicker" class="ls-kicker"></p>
+    <h3 id="levelStartTitle" class="ls-title"></h3>
+    <p id="levelStartStar" class="ls-star"></p>
+    <div id="levelStartConstraints" class="ls-constraints"></div>
+    <div id="levelStartRewards" class="ls-rewards"></div>
+    <div class="unlock-actions ls-actions">
+      <button id="levelStartCancelBtn" class="unlock-btn" type="button">取消</button>
+      <button id="levelStartConfirmBtn" class="unlock-btn pri" type="button">开始挑战</button>
+    </div>
+  </div>
+</div>
+
+<footer id="gameBar" class="gamebar hidden">
+  <div class="gmeta">
+    <span class="gchip level-chip hidden" id="gLevel"></span>
+    <span class="gchip" id="gDiff">标准</span>
+    <span class="gchip hidden" id="gVariant">经典</span>
+    <span class="gchip" id="gSeries">经典科技</span>
+    <span class="gchip hidden" id="gLayout"></span>
+    <span class="gchip remain" id="gRemain">剩余 8 对</span>
+  </div>
+  <div class="gactions">
+    <button id="bgmBtn" class="mini" type="button" title="背景音乐" aria-label="背景音乐" aria-pressed="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l10-2v13M9 9l10-2"/><circle cx="7" cy="18" r="2" fill="currentColor" stroke="none"/><circle cx="17" cy="16" r="2" fill="currentColor" stroke="none"/></svg></button>
+    <button id="bgmTrackBtn" class="mini bgm-track-btn hidden" type="button" title="选择背景音乐曲目" aria-label="选择背景音乐曲目" aria-haspopup="menu" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M4 11h10M4 16h6"/><circle cx="18" cy="16" r="2.5"/><path d="M20.5 16V9l2-.5"/></svg></button>
+    <button id="muteBtn" class="mini" type="button" title="静音音效" aria-label="静音音效" aria-pressed="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></button>
+    <button id="quitBtn" class="mini" title="返回菜单">✖</button>
+  </div>
+</footer>
+
+<div class="memo-tip hidden" id="memoTip">
+  <div class="mnum" id="memoNum"></div>
+  <div class="mtxt">记 住 它 们 的 位 置 …</div>
+</div>
+<div class="memo-count hidden" id="memoCount" aria-hidden="true"></div>
+
+<!-- 开始菜单：第一步输入昵称，第二步进入游戏主菜单（自由对局 / 联机对战 / 星图） -->
+<div id="menu" class="overlay" data-step="1">
+  <div class="panel">
+    <div class="menu-audio" role="group" aria-label="玩家、声音与商店">
+      <!-- 排行榜入口（玩家按钮左侧）与统一玩家入口（头像 + 昵称；≤640px 仅显头像）：与商店/声音按钮同排 -->
+      <button id="homeLeaderboardEntry" class="mini leaderboard-entry" type="button" title="排行榜" aria-label="打开排行榜"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0V4zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg></button>
+      <button id="playerChip" class="nickchip" type="button" title="玩家：玩家000" aria-label="当前玩家 玩家000，点击打开玩家面板"><span id="nickAvatar" class="nick-avatar" aria-hidden="true">玩</span><span id="nickShow">玩家000</span></button>
+      <button id="homeShopEntry" class="shop-entry home-shop-entry" type="button" aria-label="打开星尘商店" title="星尘商店"><svg class="ico shop-entry-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8zM9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="shop-entry-spark" aria-hidden="true">✦</span></button>
+      <button id="menuBgmBtn" class="mini" type="button" title="背景音乐" aria-label="背景音乐" aria-pressed="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l10-2v13M9 9l10-2"/><circle cx="7" cy="18" r="2" fill="currentColor" stroke="none"/><circle cx="17" cy="16" r="2" fill="currentColor" stroke="none"/></svg></button>
+      <button id="menuBgmTrackBtn" class="mini bgm-track-btn hidden" type="button" title="选择背景音乐曲目" aria-label="选择背景音乐曲目" aria-haspopup="menu" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M4 11h10M4 16h6"/><circle cx="18" cy="16" r="2.5"/><path d="M20.5 16V9l2-.5"/></svg></button>
+      <button id="menuMuteBtn" class="mini" type="button" title="静音音效" aria-label="静音音效" aria-pressed="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></button>
+    </div>
+    <div id="challengeBanner" class="challenge-banner hidden" role="region" aria-label="好友挑战">
+      <p id="challengeBannerText" class="ch-banner-text"></p>
+      <div class="ch-banner-actions">
+        <button id="challengeAcceptBtn" class="ch-banner-btn pri" type="button">应战</button>
+        <button id="challengeIgnoreBtn" class="ch-banner-btn" type="button">忽略</button>
+      </div>
+    </div>
+    <section id="menuStep1" class="menu-step">
+      <h1>超级翻翻乐</h1>
+      <p class="sub">翻牌配对 · 记忆挑战</p>
+      <div class="hero-console">
+        <label class="fld" for="nick">你的昵称</label>
+        <input id="nick" type="text" inputmode="text" enterkeyhint="done" autocomplete="off" maxlength="10" placeholder="输入昵称（可留空）" />
+        <p class="hint" id="nickHint">昵称会显示在本机排行榜 · 创建档案码时必填并随码同步 · 留空用「玩家000」</p>
+        <button id="nickNextBtn" class="big">进入游戏</button>
+      </div>
+      <!-- 档案码入口：第一步底部仅留一行小胶囊链接，生成/恢复统一在玩家面板内完成 -->
+      <button id="step1ArchiveLink" class="archive-link" type="button">保存游戏</button>
+      <p class="tiny">牌面素材 Twemoji（CC-BY 4.0）· Game-icons.net（CC BY 3.0）</p>
+    </section>
+    <section id="menuStep2" class="menu-step hidden">
+      <div class="step-head">
+        <div class="step-title">
+          <h2>自由挑战</h2>
+          <p class="sub">挑一款牌面 · 开始挑战</p>
+        </div>
+      </div>
+      <!-- 主表单严格只含自由对局：系列 → 卡背 → 布局 → 难度 → 变体 → 开始 -->
+      <div class="grp grp-series"><div class="grp-head"><span>牌面系列</span><button id="lockMoreSeries" class="grp-more hidden" type="button" data-filter="series"></button></div>
+        <!-- 系列若未来超过 15 项（手机 5 列 × 3 行放不下），需重新评估一屏布局升级点 -->
+        <div class="chips series-chips" id="themeChips"></div>
+        <div class="series-preview" id="seriesPreview"></div></div>
+      <div class="grp grp-backs"><div class="grp-head"><span>卡背纹章</span><button id="lockMoreBack" class="grp-more hidden" type="button" data-filter="back"></button></div>
+        <div id="backPicker" class="back-picker">
+          <div class="chips" id="backChips"></div>
+          <div class="back-sub hidden" id="zodiacBacksTitle">十二宫专属</div>
+          <div class="chips zodiac-backs hidden" id="zodiacBackChips" role="group" aria-labelledby="zodiacBacksTitle"></div>
+        </div></div>
+      <div class="grp grp-layout"><div class="grp-head"><span>牌桌布局</span></div>
+        <div class="chips" id="layoutChips"></div></div>
+      <div class="grp grp-diff"><div class="grp-head"><span>难度</span><button id="lockMoreDiff" class="grp-more hidden" type="button" data-filter="difficulty"></button></div>
+        <div class="chips" id="diffChips"></div></div>
+      <div class="grp grp-variant"><div class="grp-head"><span>变体</span><button id="lockMoreVariant" class="grp-more hidden" type="button" data-filter="variant"></button></div>
+        <div class="chips" id="variantChips"></div></div>
+      <!-- 0101 对称三栏：联机对战（左）— 开始自由对局（中）— 星图（右）；星图只进星图页，不在选牌页直接开局 -->
+      <div class="free-cta-row" id="freeCtaRow">
+        <button id="homeRoomEntry" class="home-side-entry home-room-entry" type="button" aria-label="打开联机对战">联机对战</button>
+        <button id="startBtn" class="big free-start primary-cta">开始自由挑战</button>
+        <button id="homeStarEntry" class="home-side-entry home-star-entry" type="button" aria-label="打开星图关卡 · 累计星数 0 / 84">游玩星图</button>
+      </div>
+    </section>
+    <!-- 星图关卡（0117 B 星窗 · 移动优先）：手机底部导航 / 平板与宽屏左侧导航栏；页头胶囊 + 星轨地图 + 下一关条 + 三态详情；里程碑弹层 -->
+    <section id="levelsView" class="menu-step hidden" aria-label="星图关卡">
+      <header class="vb-top">
+        <div class="vb-top-main">
+          <h1 class="vb-mobile-title">星图</h1>
+          <div class="vb-top-actions" id="starTopActions">
+            <button id="starLeaderboardEntry" class="vb-icon-btn leaderboard-entry" type="button" title="排行榜" aria-label="排行榜" aria-pressed="false" aria-controls="smPanelLeaderboard"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0V4zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg></button>
+            <button id="starPlayerChip" class="vb-btn star-player-chip" type="button" title="玩家：玩家000" aria-label="当前玩家 玩家000，点击打开玩家面板"><span id="starNickAvatar" class="nick-avatar" aria-hidden="true">玩</span><span id="starNickShow" class="vb-btn-label">玩家000</span></button>
+            <button id="starMapBackBtn" class="vb-btn vb-back-btn" type="button" title="返回选牌页" aria-label="返回选牌页"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6l-6 6 6 6M4 12h16"/></svg><span class="vb-btn-label">返回</span></button>
+            <button id="starShopEntry" class="shop-entry star-shop-entry" type="button" aria-label="打开星尘商店" title="星尘商店" aria-pressed="false" aria-controls="smPanelShop"><svg class="ico shop-entry-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8zM9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="shop-entry-spark" aria-hidden="true">✦</span></button>
+            <button id="starBgmBtn" class="vb-icon-btn" type="button" title="背景音乐" aria-label="音乐" aria-pressed="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l10-2v13M9 9l10-2"/><circle cx="7" cy="18" r="2" fill="currentColor" stroke="none"/><circle cx="17" cy="16" r="2" fill="currentColor" stroke="none"/></svg></button>
+            <button id="starBgmTrackBtn" class="vb-icon-btn bgm-track-btn hidden" type="button" title="选择背景音乐曲目" aria-label="选择背景音乐曲目" aria-haspopup="menu" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M4 11h10M4 16h6"/><circle cx="18" cy="16" r="2.5"/><path d="M20.5 16V9l2-.5"/></svg></button>
+            <button id="starMuteBtn" class="vb-icon-btn" type="button" title="静音音效" aria-label="音效" aria-pressed="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></button>
+          </div>
+        </div>
+        <div class="vb-top-status">
+          <div id="starProgressWrap" class="vb-progress" role="progressbar" aria-label="累计星数" aria-valuemin="0" aria-valuemax="84" aria-valuenow="0">
+            <span class="vb-progress-label">星数</span>
+            <b id="starProgress">0/84</b>
+            <span class="bar" aria-hidden="true"><i id="starProgressBar"></i></span>
+          </div>
+          <div id="starDustChip" class="dust-chip" aria-label="星尘余额 0">
+            <svg class="ico ico-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l2.1 7.4 7.4 2.1-7.4 2.1L12 21.5l-2.1-7.4L2.5 12l7.4-2.1z" fill="currentColor" stroke="none"/></svg><b>0</b><small>星尘</small>
+          </div>
+          <button id="starInfoBtn" class="ms-chip" type="button" aria-label="查看里程碑与称号" aria-expanded="false" aria-controls="starSummary"></button>
+        </div>
+      </header>
+      <div id="starMap" class="star-map"></div>
+      <p id="starMapHint" class="star-hint" role="status" aria-live="polite"></p>
+      <!-- 里程碑弹层：居中卡片，标题「称号与奖励」，当前称号/已达成 X/5 摘要 + 5 行里程碑；不再展示长句描述 -->
+      <div id="starSummary" class="star-summary" role="dialog" aria-modal="true" aria-labelledby="starSummaryTitle" aria-hidden="true">
+        <div class="sm-summary-card ms-modal">
+          <button id="starSummaryClose" class="modal-x" type="button" title="关闭" aria-label="关闭称号与奖励">✕</button>
+          <div class="ms-head"><span class="kicker">里程碑</span><h2 id="starSummaryTitle" class="ms-title">称号与奖励</h2></div>
+          <div id="starSummaryStats" class="ms-summary"></div>
+          <p class="ms-note">每关最高 3★，累计星数达成里程碑解锁称号与卡背；2★/3★ 通关另有星尘加成。</p>
+          <ol id="starMilestoneList" class="ms-list" aria-label="全部里程碑"></ol>
+          <span id="starMilestone" class="sr-only"></span>
+          <div id="starTitles" class="sr-only"></div>
+          <p id="starMilestoneNotice" class="sr-only hidden" role="status" aria-live="polite"></p>
+          <p id="starOverview" class="sr-only" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+    <!-- 首页装饰：随机布局 + 已载入牌面 4 对自动配对演示（纯 UI、零额外请求、aria-hidden、不拦操作） -->
+    <div id="menuDemo" class="menu-demo" aria-hidden="true">
+      <div class="demo-head"><span class="demo-dot"></span><span>牌局演示</span><span class="demo-sub">自动配对中</span></div>
+      <div id="demoBoard" class="demo-board" data-layout="fan">
+        <div class="card demo-ph" aria-hidden="true"><div class="card-inner"><span class="face back"></span><span class="face front"></span></div></div>
+        <div class="card demo-ph" aria-hidden="true"><div class="card-inner"><span class="face back"></span><span class="face front"></span></div></div>
+        <div class="card demo-ph" aria-hidden="true"><div class="card-inner"><span class="face back"></span><span class="face front"></span></div></div>
+        <div class="card demo-ph" aria-hidden="true"><div class="card-inner"><span class="face back"></span><span class="face front"></span></div></div>
+        <div class="card demo-ph" aria-hidden="true"><div class="card-inner"><span class="face back"></span><span class="face front"></span></div></div>
+        <div class="card demo-ph" aria-hidden="true"><div class="card-inner"><span class="face back"></span><span class="face front"></span></div></div>
+        <div class="card demo-ph" aria-hidden="true"><div class="card-inner"><span class="face back"></span><span class="face front"></span></div></div>
+        <div class="card demo-ph" aria-hidden="true"><div class="card-inner"><span class="face back"></span><span class="face front"></span></div></div>
+      </div>
+    </div>
+    <p id="buildStamp" class="build-stamp" hidden></p>
+  </div>
+  <!-- 关键节点说明弹窗：按累计完成局数分阶段解锁（2 局可解锁内容 / 5 局星图），每局回菜单最多弹一条；移至 #menu 外避免被通关彩纸遮挡 -->
+</div>
+<div id="noticeModal" class="notice-modal hidden" role="dialog" aria-modal="true" aria-labelledby="noticeTitle">
+  <div class="notice-card">
+    <button id="noticeCloseBtn" class="modal-x" type="button" title="关闭提示" aria-label="关闭提示">✕</button>
+    <h3 id="noticeTitle"></h3>
+    <div class="notice-list">
+      <div class="notice-item" data-notice="unlockables">
+        <p class="notice-desc">通关星图关卡，解锁新牌面、新难度和新玩法。</p>
+        <button id="noticeUnlockBtn" class="notice-act" type="button">看看能解锁什么 →</button>
+      </div>
+      <div class="notice-item" data-notice="star_map">
+        <p class="notice-desc">星图按星座分章，每一关是一颗星。通关点亮下一关，星星攒多了还有称号和卡背。</p>
+        <button id="noticeMapBtn" class="notice-act" type="button">去星图看看 →</button>
+      </div>
+    </div>
+    <div class="unlock-actions">
+      <button id="noticeOkBtn" class="unlock-btn pri" type="button">知道了</button>
+    </div>
+  </div>
+</div>
+<!-- 轻量非模态保存进度提醒条：未绑定 + 有实质进度 + ping 可达时按累计局数/进入星图触发 -->
+<div id="saveProgressReminder" class="save-reminder hidden" role="status" aria-live="polite">
+  <span id="saveReminderText" class="save-reminder-text">换设备或换人？生成档案码取回进度</span>
+  <button id="saveReminderSaveBtn" class="save-reminder-btn" type="button">生成档案码</button>
+  <button id="saveReminderCloseBtn" class="save-reminder-close" type="button" aria-label="关闭提醒">×</button>
+</div>
+<div id="ticketConfirmLayer" class="notice-modal ticket-confirm hidden" role="dialog" aria-modal="true" aria-labelledby="ticketConfirmTitle">
+  <div class="notice-card ticket-confirm-card">
+    <h3 id="ticketConfirmTitle"></h3>
+    <p id="ticketConfirmText" class="ticket-confirm-text"></p>
+    <div class="unlock-actions">
+      <button id="ticketConfirmCancelBtn" class="unlock-btn" type="button">取消</button>
+      <button id="ticketConfirmBtn" class="unlock-btn pri" type="button">确认</button>
+    </div>
+  </div>
+</div>
+<div id="trialChoiceLayer" class="notice-modal trial-choice hidden" role="dialog" aria-modal="true" aria-labelledby="trialChoiceTitle">
+  <div class="notice-card trial-choice-card">
+    <h3 id="trialChoiceTitle"></h3>
+    <p id="trialChoiceDesc" class="trial-choice-desc"></p>
+    <div class="unlock-actions trial-choice-actions">
+      <button id="trialChoiceUnlockBtn" class="unlock-btn" type="button">去关卡解锁</button>
+      <button id="trialChoiceTrialBtn" class="unlock-btn pri" type="button">用体验券玩一局</button>
+    </div>
+    <div class="unlock-actions trial-choice-actions">
+      <button id="trialChoiceShopBtn" class="unlock-btn hidden" type="button">去星尘商店</button>
+      <button id="trialChoiceCancelBtn" class="unlock-btn" type="button">取消</button>
+    </div>
+  </div>
+</div>
+
+<!-- 档案码 / 我的配置 面板（模态全状态机）：档案码（昵称 + 档案码全流程）与我的配置（星图界面）分栏显示 → 确认层 → 码弹窗 -->
+<div id="profileCodePanel" class="overlay profile-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="profilePanelTitle">
+  <div class="panel profile-panel-card">
+    <button id="profilePanelClose" class="modal-x profile-close" type="button" title="关闭玩家面板" aria-label="关闭玩家面板">✕</button>
+    <h2 id="profilePanelTitle">玩家000</h2>
+    <div id="profileViewSwitch" class="profile-view-switch" role="group" aria-label="切换档案码与我的配置">
+      <button id="profileViewPlayer" class="profile-tab is-active" type="button" aria-pressed="true">档案码</button>
+      <button id="profileViewPrefs" class="profile-tab" type="button" aria-pressed="false">我的配置</button>
+    </div>
+    <div id="profilePlayerPane" class="profile-pane">
+      <div id="profileNickSection" class="profile-nick-section">
+        <label class="profile-nick-label" for="profileNickInput">昵称</label>
+        <div id="profileNickEditRow" class="profile-nick-row">
+          <input id="profileNickInput" type="text" inputmode="text" enterkeyhint="done" autocomplete="off" maxlength="10" placeholder="输入昵称" aria-describedby="profileNickHint"/>
+          <button id="profileNickSaveBtn" class="profile-btn" type="button">保存昵称</button>
+        </div>
+        <p id="profileNickValue" class="profile-nick-value hidden"></p>
+        <p id="profileNickHint" class="profile-nick-hint">创建档案码时必填，随档案码同步</p>
+        <p id="profileNickMsg" class="profile-copy-msg" role="status" aria-live="polite"></p>
+      </div>
+      <p id="profilePanelDesc" class="profile-desc">本机进度自动保存；输入 4 位档案码恢复进度（本机已有进度会合并），或用当前进度生成档案码（需先填写昵称，昵称随码同步且之后不可修改）。不收集手机号、邮箱或实名。档案码是唯一凭证，丢失无法找回。</p>
+      <p id="profilePanelMsg" class="profile-msg hidden" role="status" aria-live="polite"></p>
+      <div id="profileUnboundView" class="profile-view">
+        <p id="profileCharsetHint" class="profile-charset">4 位小写字母或数字（不含 i、l、o、0、1）</p>
+        <input id="profileCodeInput" class="profile-code-input" type="text" inputmode="text" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" maxlength="4" enterkeyhint="go" placeholder="4 位档案码" aria-label="4 位档案码"/>
+        <button id="profileRestoreBtn" class="profile-btn pri" type="button" disabled>恢复进度</button>
+        <button id="profileSwitchBackBtn" class="profile-btn profile-switch-back hidden" type="button">← 返回</button>
+        <div id="profileGenRow" class="profile-gen-row">
+          <button id="profileGenerateLink" class="profile-btn" type="button">用当前进度生成档案码</button>
+          <p id="profileGenerateNote" class="profile-gen-note hidden">先玩一局，再生成档案码</p>
+        </div>
+      </div>
+      <div id="profileBoundView" class="profile-view hidden">
+        <div id="profileBoundCode" class="profile-bound-code" aria-label="我的档案码"></div>
+        <button id="profileCopyBtn" class="profile-btn" type="button">复制档案码</button>
+        <p id="profileCopyMsg" class="profile-copy-msg" role="status" aria-live="polite"></p>
+        <div class="profile-sync-row">
+          <span id="profileSyncStatus" class="profile-sync-status" role="status" aria-live="polite"></span>
+          <button id="profileSyncNowBtn" class="profile-btn profile-sync-btn" type="button">立即同步</button>
+        </div>
+        <div id="profileBoundSecondary" class="profile-bound-secondary hidden">
+          <button id="profileSwitchBtn" class="profile-btn profile-switch-btn" type="button">切换档案码</button>
+        </div>
+      </div>
+      <section id="profileRecordsSection" class="profile-records" aria-labelledby="profileRecordsTitle">
+        <h3 id="profileRecordsTitle" class="profile-records-title">游戏记录</h3>
+        <div id="profileRecordsBests" class="profile-records-bests"></div>
+        <div id="profileRecordsRecent" class="profile-records-recent"></div>
+      </section>
+    </div>
+    <div id="profilePrefsPane" class="profile-pane hidden">
+      <div id="profileStarThemeSection" class="profile-star-theme" role="group" aria-labelledby="profileStarThemeTitle">
+        <span id="profileStarThemeTitle" class="profile-star-theme-title">界面风格</span>
+        <div class="profile-star-theme-row">
+          <button id="profileStarThemeClassic" class="profile-btn profile-starmap-btn" type="button" aria-pressed="true">标准</button>
+          <button id="profileStarThemeBright" class="profile-btn profile-starmap-btn" type="button" aria-pressed="false">明亮</button>
+        </div>
+        <p id="profileStarThemeNote" class="profile-nick-hint">全站即时预览 · 仅本机保存</p>
+      </div>
+    </div>
+  </div>
+  <div id="profileConfirmLayer" class="profile-layer hidden" role="dialog" aria-modal="true" aria-labelledby="profileConfirmText">
+    <div class="profile-layer-card">
+      <p id="profileConfirmText" class="profile-confirm-text">将用当前进度与昵称生成 4 位档案码；昵称随档案码同步，生成后不可修改。已有档案码？请直接输入旧码恢复。档案码是唯一凭证，丢失无法找回。</p>
+      <div class="profile-layer-actions">
+        <button id="profileConfirmCancelBtn" class="profile-btn" type="button">取消</button>
+        <button id="profileConfirmBtn" class="profile-btn pri" type="button">生成档案码</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 生成成功后的全屏专用展示页：与面板同级、不透明覆盖，避免面板滚动/背景干扰 -->
+<div id="profileCodeModal" class="profile-layer profile-created-layer hidden" role="dialog" aria-modal="true" aria-labelledby="profileCreatedTitle">
+  <div class="profile-layer-card profile-created-card">
+    <h2 id="profileCreatedTitle" class="profile-created-title">档案码已生成</h2>
+    <p id="profileCodeModalText" class="profile-created-text">换设备或换人时输入它即可取回进度与昵称。</p>
+    <div id="profileCreatedCode" class="profile-bound-code profile-created-code" aria-label="新生成的档案码"></div>
+    <button id="profileCreatedCopyBtn" class="profile-btn" type="button">复制档案码</button>
+    <p id="profileCreatedCopyMsg" class="profile-copy-msg" role="status" aria-live="polite"></p>
+    <label class="profile-save-check" for="profileSavedCheck">
+      <input id="profileSavedCheck" type="checkbox"/>
+      <span id="profileSavedCheckLabel">我已记下或截图保存</span>
+    </label>
+    <div class="profile-layer-actions">
+      <button id="profileCreatedCloseBtn" class="profile-btn pri" type="button" disabled>关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- 联机对战入口面板（0101）：创建房间 / 4 位房码加入 / ?room= 深链预填 -->
+<div id="roomEntryPanel" class="overlay room-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="roomEntryTitle">
+  <div class="panel room-panel room-entry-card">
+    <button id="roomEntryCloseBtn" class="modal-x" type="button" title="关闭" aria-label="关闭联机对战">✕</button>
+    <h2 id="roomEntryTitle">联机对战</h2>
+    <p id="roomEntryDesc" class="room-desc">最多 4 人 · 同时开局 · 赛后比分数</p>
+    <p id="roomEntryMsg" class="room-msg hidden" role="status" aria-live="polite"></p>
+    <p id="roomEntryJoinLabel" class="room-entry-label">加入好友的房间</p>
+    <div class="room-join-row">
+      <input id="roomCodeInput" class="room-code-input" type="text" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="4 位房间码" placeholder="4 位房间码"/>
+      <button id="roomJoinBtn" class="room-btn pri" type="button" disabled aria-disabled="true">加入房间</button>
+    </div>
+    <div id="roomEntryCreateWrap" class="room-entry-create">
+      <p class="room-entry-or" aria-hidden="true"><span>或</span></p>
+      <button id="roomCreateBtn" class="room-btn" type="button" disabled aria-disabled="true">创建房间</button>
+      <p class="room-hint">创建后把房间码分享给好友</p>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var root = document.documentElement;
+  if (!root || !root.dataset || root.dataset.roomEntry !== '1') return;
+  var params = new URLSearchParams(location.search);
+  var code = String(params.get('room') || '').replace(/\D+/g, '').slice(0, 4);
+  var input = document.getElementById('roomCodeInput');
+  if (input) input.value = code;
+  var panel = document.getElementById('roomEntryPanel');
+  if (panel) {
+    panel.dataset.mode = 'invite';
+    panel.classList.remove('hidden');
+    panel.setAttribute('aria-hidden', 'false');
+  }
+  var createWrap = document.getElementById('roomEntryCreateWrap');
+  if (createWrap) createWrap.classList.add('hidden');
+  var title = document.getElementById('roomEntryTitle');
+  if (title) title.textContent = '加入好友的房间';
+  var desc = document.getElementById('roomEntryDesc');
+  if (desc) desc.textContent = code.length === 4 ? '正在加入房间…' : '输入好友分享的 4 位房间码';
+  var joinBtn = document.getElementById('roomJoinBtn');
+  if (joinBtn && code.length === 4) joinBtn.textContent = '加入中…';
+})();
+</script>
+
+<!-- 联机对战大厅（0101）：房码/邀请/二维码、成员轮询、房主设置、离开/解散；开局由 0102 接入 -->
+<div id="roomLobbyPanel" class="overlay room-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="roomLobbyTitle">
+  <div class="panel room-panel room-lobby-card">
+    <button id="roomLobbyCloseBtn" class="modal-x" type="button" title="离开房间" aria-label="离开房间">✕</button>
+    <h2 id="roomLobbyTitle">联机对战 · 房间</h2>
+    <div id="roomCode" class="room-code-display" aria-label="房间码"></div>
+    <p id="roomLobbyMsg" class="room-msg hidden" role="status" aria-live="polite"></p>
+    <input id="roomInviteLink" class="room-link-input" type="text" readonly aria-label="邀请链接"/>
+    <div class="room-actions">
+      <button id="roomCopyCodeBtn" class="room-btn" type="button">复制房码</button>
+      <button id="roomCopyLinkBtn" class="room-btn" type="button">复制邀请链接</button>
+      <div id="roomQrSlot" class="room-qr-slot"></div>
+    </div>
+    <p id="roomCopyMsg" class="room-copy-msg" role="status" aria-live="polite"></p>
+    <div id="roomLinkManual" class="room-link-manual"></div>
+    <div class="room-section">
+      <div class="room-section-head"><span>成员</span><span id="roomMembersCount"></span></div>
+      <div id="roomMembers" class="room-members" role="list" aria-label="房间成员"></div>
+    </div>
+    <div class="room-section">
+      <div class="room-section-head"><span>本局设置</span></div>
+      <p id="roomSettingsSummary" class="room-settings-summary"></p>
+      <div id="roomSettingsHost" class="room-settings-host">
+        <button id="roomSettingsToggle" class="room-settings-toggle" type="button" aria-expanded="false" aria-controls="roomSettingsBody">
+          <span id="roomSettingsToggleText">展开修改本局设置</span>
+          <span class="room-settings-caret" aria-hidden="true">▾</span>
+        </button>
+        <div id="roomSettingsBody" class="room-settings-body hidden">
+          <p class="room-settings-tip">点选即可修改，所有成员同步生效</p>
+          <div class="room-grp"><span>牌面系列</span><div class="room-chips" id="roomSeriesChips"></div></div>
+          <div class="room-grp"><span>卡背纹章</span><div class="room-chips" id="roomBackChips"></div></div>
+          <div class="room-grp"><span>牌桌布局</span><div class="room-chips" id="roomLayoutChips"></div></div>
+          <div class="room-grp"><span>难度</span><div class="room-chips" id="roomDiffChips"></div></div>
+          <div class="room-grp"><span>变体</span><div class="room-chips" id="roomVariantChips"></div></div>
+          <div class="room-grp" id="roomBgmGroup"><span>背景音乐</span><div class="room-chips" id="roomBgmChips"></div></div>
+        </div>
+      </div>
+      <div id="roomSettingsGuest" class="room-settings-guest"></div>
+    </div>
+    <p id="roomWaitHint" class="room-wait hidden">等待房主开始</p>
+    <p id="roomStartHint" class="room-start-hint hidden" role="status" aria-live="polite"></p>
+    <div class="room-footer">
+      <button id="roomLeaveBtn" class="room-btn" type="button">离开房间</button>
+      <button id="roomStartBtn" class="room-btn pri" type="button">开始游戏</button>
+    </div>
+  </div>
+</div>
+
+<!-- 联机统一结算与房主再来一局（0102）：所有成员同一份名次表，仅房主有「再来一局」 -->
+<div id="roomResultPanel" class="overlay room-overlay room-result-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="roomResultTitle">
+  <div class="panel room-panel room-result-card">
+    <h2 id="roomResultTitle">本局结算</h2>
+    <p id="roomResultMeta" class="room-result-meta" role="status" aria-live="polite"></p>
+    <p id="roomResultMsg" class="room-msg hidden" role="status" aria-live="polite"></p>
+    <div id="roomResultTable" class="room-result-table" role="table" aria-label="本局名次"></div>
+    <p id="roomRematchWait" class="room-wait hidden">等待房主再开一局</p>
+    <div class="room-footer">
+      <button id="roomResultLeaveBtn" class="room-btn" type="button">离开房间</button>
+      <button id="roomRematchBtn" class="room-btn pri hidden" type="button">再来一局</button>
+    </div>
+  </div>
+</div>
+<!-- 联机对局中主动退出确认：确认后记为未完成（0102） -->
+<div id="roomQuitLayer" class="notice-modal room-quit hidden" role="dialog" aria-modal="true" aria-labelledby="roomQuitText">
+  <div class="notice-card room-quit-card">
+    <p id="roomQuitText" class="room-quit-text">退出本局将记为未完成</p>
+    <div class="unlock-actions">
+      <button id="roomQuitCancelBtn" class="unlock-btn" type="button">继续对局</button>
+      <button id="roomQuitConfirmBtn" class="unlock-btn pri" type="button">退出本局</button>
+    </div>
+  </div>
+</div>
+
+<!-- 已购背景音乐曲目选择浮层：默认轮播 + 已购曲目 -->
+<div id="bgmTrackMenu" class="bgm-track-menu hidden" role="menu" aria-label="背景音乐曲目">
+  <div class="bgm-track-head">背景音乐</div>
+  <div id="bgmTrackList" class="bgm-track-list"></div>
+</div>
+
+<script type="module" src="./ui/main.js"></script>
+</body>
+</html>

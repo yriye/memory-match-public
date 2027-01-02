@@ -1,0 +1,24 @@
+{
+  "easy": {
+    "label": "轻松",
+    "pairs": 6,
+    "cols": 4,
+    "memorize": 5,
+    "round": 60
+  },
+  "normal": {
+    "label": "标准",
+    "pairs": 8,
+    "cols": 4,
+    "memorize": 6,
+    "round": 90
+  },
+  "hard": {
+    "label": "挑战",
+    "pairs": 10,
+    "cols": 5,
+    "memorize": 8,
+    "round": 120,
+    "unlockLevel": "3-5"
+  }
+}

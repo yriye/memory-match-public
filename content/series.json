@@ -1,0 +1,1774 @@
+{
+  "classic": {
+    "name": "经典科技",
+    "accent": "#3b5bdb",
+    "kind": "twemoji",
+    "items": [
+      "1f3e5",
+      "1f4bb",
+      "1fa7a",
+      "1f48a",
+      "1f9ec",
+      "1f52c",
+      "1f512",
+      "1f4e1",
+      "1f4ca",
+      "1f691",
+      "1f4a1",
+      "1f527",
+      "1f4f1",
+      "1f50b",
+      "1f4e2",
+      "1f4be",
+      "1f5a5",
+      "1f5b1",
+      "1f579",
+      "2699",
+      "1f50c",
+      "1f4f7",
+      "1f9ea",
+      "1f9f2"
+    ],
+    "bg": {
+      "from": "#f4f8fd",
+      "to": "#dfe8f4"
+    },
+    "license": "CC-BY 4.0",
+    "attribution": "Twemoji (CC-BY 4.0) https://github.com/jdecked/twemoji",
+    "itemBg": {
+      "2699": [
+        "#e2f3f8",
+        "#bddfea"
+      ],
+      "1f3e5": [
+        "#e2ebf8",
+        "#bdd0ea"
+      ],
+      "1f4bb": [
+        "#e2eff8",
+        "#bdd7ea"
+      ],
+      "1fa7a": [
+        "#e2f3f8",
+        "#bddfea"
+      ],
+      "1f48a": [
+        "#f8e8e2",
+        "#eacabd"
+      ],
+      "1f9ec": [
+        "#f8eee2",
+        "#ead5bd"
+      ],
+      "1f52c": [
+        "#e2eff8",
+        "#bdd7ea"
+      ],
+      "1f512": [
+        "#f8efe2",
+        "#ead8bd"
+      ],
+      "1f4e1": [
+        "#f8f2e2",
+        "#eadebd"
+      ],
+      "1f4ca": [
+        "#e2f2f8",
+        "#bdddea"
+      ],
+      "1f691": [
+        "#f7e2f8",
+        "#e8bdea"
+      ],
+      "1f4a1": [
+        "#f8f5e2",
+        "#eae3bd"
+      ],
+      "1f527": [
+        "#e2f3f8",
+        "#bddfea"
+      ],
+      "1f4f1": [
+        "#e2eff8",
+        "#bdd7ea"
+      ],
+      "1f50b": [
+        "#e3f8e2",
+        "#bfeabd"
+      ],
+      "1f4e2": [
+        "#f8e2e7",
+        "#eabdc8"
+      ],
+      "1f4be": [
+        "#e2eff8",
+        "#bdd7ea"
+      ],
+      "1f5a5": [
+        "#e2eff8",
+        "#bdd7ea"
+      ],
+      "1f5b1": [
+        "#e2f3f8",
+        "#bddfea"
+      ],
+      "1f579": [
+        "#f8e2e5",
+        "#eabdc3"
+      ],
+      "1f50c": [
+        "#e2f3f8",
+        "#bddfea"
+      ],
+      "1f4f7": [
+        "#e2eff8",
+        "#bdd7ea"
+      ],
+      "1f9ea": [
+        "#e2f8f1",
+        "#bdeadb"
+      ],
+      "1f9f2": [
+        "#f8e6e2",
+        "#eac5bd"
+      ]
+    }
+  },
+  "animal": {
+    "name": "动物乐园",
+    "accent": "#b07000",
+    "kind": "twemoji",
+    "items": [
+      "1f98a",
+      "1f989",
+      "1f43c",
+      "1f981",
+      "1f438",
+      "1f427",
+      "1f984",
+      "1f98b",
+      "1f419",
+      "1f99c",
+      "1f9a9",
+      "1f41d",
+      "1f436",
+      "1f431",
+      "1f430",
+      "1f43b",
+      "1f428",
+      "1f42f",
+      "1f434",
+      "1f437",
+      "1f42e",
+      "1f414",
+      "1f42c",
+      "1f422"
+    ],
+    "bg": {
+      "from": "#fdf6ec",
+      "to": "#f3e6cf"
+    },
+    "license": "CC-BY 4.0",
+    "attribution": "Twemoji (CC-BY 4.0) https://github.com/jdecked/twemoji",
+    "itemBg": {
+      "1f98a": [
+        "#f8eae2",
+        "#eacdbd"
+      ],
+      "1f989": [
+        "#f8ebe2",
+        "#ead0bd"
+      ],
+      "1f43c": [
+        "#f8e2ea",
+        "#eabdcd"
+      ],
+      "1f981": [
+        "#f8eae2",
+        "#eacebd"
+      ],
+      "1f438": [
+        "#eaf8e2",
+        "#ceeabd"
+      ],
+      "1f427": [
+        "#f8efe2",
+        "#ead8bd"
+      ],
+      "1f984": [
+        "#f8e2e5",
+        "#eabdc4"
+      ],
+      "1f98b": [
+        "#e2eff8",
+        "#bdd7ea"
+      ],
+      "1f419": [
+        "#ebe2f8",
+        "#cfbdea"
+      ],
+      "1f99c": [
+        "#f8f7e2",
+        "#eae8bd"
+      ],
+      "1f9a9": [
+        "#f8e2e6",
+        "#eabdc5"
+      ],
+      "1f41d": [
+        "#f8f5e2",
+        "#eae3bd"
+      ],
+      "1f436": [
+        "#f8e6e2",
+        "#eac6bd"
+      ],
+      "1f431": [
+        "#f8eee2",
+        "#ead6bd"
+      ],
+      "1f430": [
+        "#f8e2ea",
+        "#eabdce"
+      ],
+      "1f43b": [
+        "#f8e5e2",
+        "#eac3bd"
+      ],
+      "1f428": [
+        "#e3f8e2",
+        "#bfeabd"
+      ],
+      "1f42f": [
+        "#f8ece2",
+        "#ead2bd"
+      ],
+      "1f434": [
+        "#f8e7e2",
+        "#eac7bd"
+      ],
+      "1f437": [
+        "#f8e2e4",
+        "#eabdc0"
+      ],
+      "1f42e": [
+        "#f8e8e2",
+        "#eacabd"
+      ],
+      "1f414": [
+        "#f8eae2",
+        "#eacebd"
+      ],
+      "1f42c": [
+        "#e2eef8",
+        "#bdd4ea"
+      ],
+      "1f422": [
+        "#eaf8e2",
+        "#ceeabd"
+      ]
+    }
+  },
+  "space": {
+    "name": "星际探索",
+    "accent": "#7048c8",
+    "kind": "twemoji",
+    "items": [
+      "1f680",
+      "1f6f8",
+      "1f52d",
+      "1f30d",
+      "1fa90",
+      "2b50",
+      "1f319",
+      "2604",
+      "1f916",
+      "1f6f0",
+      "1f525",
+      "1f320",
+      "1f31f",
+      "1f311",
+      "1f315",
+      "1f30c",
+      "1f4ab",
+      "1f47d",
+      "1f47e",
+      "1f4a5",
+      "26a1",
+      "1f52e",
+      "1f9ed",
+      "1f9d1-200d-1f680"
+    ],
+    "bg": {
+      "from": "#232b52",
+      "to": "#10132c"
+    },
+    "border": "#4cc9f055",
+    "license": "CC-BY 4.0",
+    "attribution": "Twemoji (CC-BY 4.0) https://github.com/jdecked/twemoji",
+    "itemBg": {
+      "2604": [
+        "#264154",
+        "#11212c"
+      ],
+      "1f680": [
+        "#543026",
+        "#2c1711"
+      ],
+      "1f6f8": [
+        "#264454",
+        "#11232c"
+      ],
+      "1f52d": [
+        "#54262d",
+        "#2c1115"
+      ],
+      "1f30d": [
+        "#265446",
+        "#112c24"
+      ],
+      "1fa90": [
+        "#544026",
+        "#2c2011"
+      ],
+      "2b50": [
+        "#544226",
+        "#2c2111"
+      ],
+      "1f319": [
+        "#544726",
+        "#2c2411"
+      ],
+      "1f916": [
+        "#543926",
+        "#2c1c11"
+      ],
+      "1f6f0": [
+        "#265439",
+        "#112c1c"
+      ],
+      "1f525": [
+        "#544426",
+        "#2c2211"
+      ],
+      "1f320": [
+        "#544526",
+        "#2c2311"
+      ],
+      "1f31f": [
+        "#544426",
+        "#2c2211"
+      ],
+      "1f311": [
+        "#492654",
+        "#25112c"
+      ],
+      "1f315": [
+        "#544726",
+        "#2c2411"
+      ],
+      "1f30c": [
+        "#382654",
+        "#1c112c"
+      ],
+      "1f4ab": [
+        "#544326",
+        "#2c2211"
+      ],
+      "1f47d": [
+        "#264154",
+        "#11212c"
+      ],
+      "1f47e": [
+        "#372654",
+        "#1b112c"
+      ],
+      "1f4a5": [
+        "#543126",
+        "#2c1711"
+      ],
+      "26a1": [
+        "#544226",
+        "#2c2111"
+      ],
+      "1f52e": [
+        "#502654",
+        "#2a112c"
+      ],
+      "1f9ed": [
+        "#543826",
+        "#2c1c11"
+      ],
+      "1f9d1-200d-1f680": [
+        "#543926",
+        "#2c1c11"
+      ]
+    }
+  },
+  "food": {
+    "name": "美食派对",
+    "accent": "#c62828",
+    "kind": "twemoji",
+    "items": [
+      "1f355",
+      "1f369",
+      "1f353",
+      "1f370",
+      "1f9c1",
+      "1f36d",
+      "1f349",
+      "1f951",
+      "1f32e",
+      "1f968",
+      "1f382",
+      "1f354",
+      "1f35f",
+      "1f32d",
+      "1f35c",
+      "1f363",
+      "1f366",
+      "1f36b",
+      "1f36a",
+      "1f350",
+      "1f34e",
+      "1f352",
+      "1f965",
+      "1f9c0"
+    ],
+    "bg": {
+      "from": "#fff6ef",
+      "to": "#ffe6da"
+    },
+    "license": "CC-BY 4.0",
+    "attribution": "Twemoji (CC-BY 4.0) https://github.com/jdecked/twemoji",
+    "itemBg": {
+      "1f355": [
+        "#f8ebe2",
+        "#ead0bd"
+      ],
+      "1f369": [
+        "#f8e4e2",
+        "#eac0bd"
+      ],
+      "1f353": [
+        "#f8e7e2",
+        "#eac7bd"
+      ],
+      "1f370": [
+        "#f8eae2",
+        "#eacdbd"
+      ],
+      "1f9c1": [
+        "#f8ede2",
+        "#ead3bd"
+      ],
+      "1f36d": [
+        "#f8ece2",
+        "#ead2bd"
+      ],
+      "1f349": [
+        "#f8efe2",
+        "#ead7bd"
+      ],
+      "1f951": [
+        "#f5f8e2",
+        "#e4eabd"
+      ],
+      "1f32e": [
+        "#f8f0e2",
+        "#ead9bd"
+      ],
+      "1f968": [
+        "#f8efe2",
+        "#ead7bd"
+      ],
+      "1f382": [
+        "#f8e6e2",
+        "#eac6bd"
+      ],
+      "1f354": [
+        "#f8ede2",
+        "#ead3bd"
+      ],
+      "1f35f": [
+        "#f8e6e2",
+        "#eac6bd"
+      ],
+      "1f32d": [
+        "#f8e9e2",
+        "#eacbbd"
+      ],
+      "1f35c": [
+        "#f8ece2",
+        "#ead1bd"
+      ],
+      "1f363": [
+        "#f8e6e2",
+        "#eac6bd"
+      ],
+      "1f366": [
+        "#f8f1e2",
+        "#eadbbd"
+      ],
+      "1f36b": [
+        "#f8e2e3",
+        "#eabdbe"
+      ],
+      "1f36a": [
+        "#f8e8e2",
+        "#eacabd"
+      ],
+      "1f350": [
+        "#f8f4e2",
+        "#eae2bd"
+      ],
+      "1f34e": [
+        "#f8ebe2",
+        "#eacebd"
+      ],
+      "1f352": [
+        "#f8ede2",
+        "#ead4bd"
+      ],
+      "1f965": [
+        "#f8ede2",
+        "#ead2bd"
+      ],
+      "1f9c0": [
+        "#f8f0e2",
+        "#ead8bd"
+      ]
+    }
+  },
+  "pix": {
+    "name": "像素宝物",
+    "cardFrame": "pixel",
+    "accent": "#d7263d",
+    "kind": "icon",
+    "items": [
+      "heart",
+      "star",
+      "key",
+      "mushroom",
+      "ghost",
+      "diamond",
+      "shield",
+      "potion",
+      "bolt",
+      "chest",
+      "moon",
+      "sword",
+      "coin",
+      "crown",
+      "bomb",
+      "scroll",
+      "torch",
+      "arrow",
+      "hourglass",
+      "trophy",
+      "map",
+      "magnet",
+      "lantern",
+      "bell"
+    ],
+    "bg": {
+      "from": "#23243f",
+      "to": "#15162a"
+    },
+    "border": "#111",
+    "itemBg": {
+      "heart": [
+        "#54262c",
+        "#2c1115"
+      ],
+      "star": [
+        "#544226",
+        "#2c2111"
+      ],
+      "key": [
+        "#543126",
+        "#2c1711"
+      ],
+      "mushroom": [
+        "#54262d",
+        "#2c1115"
+      ],
+      "ghost": [
+        "#264154",
+        "#11212c"
+      ],
+      "diamond": [
+        "#264054",
+        "#11202c"
+      ],
+      "shield": [
+        "#264154",
+        "#11212c"
+      ],
+      "potion": [
+        "#265439",
+        "#112c1c"
+      ],
+      "bolt": [
+        "#544226",
+        "#2c2111"
+      ],
+      "chest": [
+        "#543c26",
+        "#2c1e11"
+      ],
+      "moon": [
+        "#544726",
+        "#2c2411"
+      ],
+      "sword": [
+        "#543f26",
+        "#2c2011"
+      ],
+      "coin": [
+        "#544426",
+        "#2c2311"
+      ],
+      "crown": [
+        "#543b26",
+        "#2c1d11"
+      ],
+      "bomb": [
+        "#544426",
+        "#2c2211"
+      ],
+      "scroll": [
+        "#544026",
+        "#2c2011"
+      ],
+      "torch": [
+        "#543726",
+        "#2c1b11"
+      ],
+      "arrow": [
+        "#263d54",
+        "#111f2c"
+      ],
+      "hourglass": [
+        "#544a26",
+        "#2c2611"
+      ],
+      "trophy": [
+        "#543c26",
+        "#2c1e11"
+      ],
+      "map": [
+        "#544726",
+        "#2c2411"
+      ],
+      "magnet": [
+        "#542e26",
+        "#2c1611"
+      ],
+      "lantern": [
+        "#54262c",
+        "#2c1115"
+      ],
+      "bell": [
+        "#544226",
+        "#2c2111"
+      ]
+    }
+  },
+  "abs": {
+    "name": "抽象几何",
+    "accent": "#0e7c66",
+    "kind": "abstract",
+    "bg": {
+      "from": "#f6f9fa",
+      "to": "#e6edf3"
+    }
+  },
+  "huaxia": {
+    "name": "古韵剪影",
+    "accent": "#a33b2e",
+    "kind": "silhouette",
+    "items": [
+      "tower",
+      "gate",
+      "bridge",
+      "pagoda",
+      "pavilion",
+      "pailou",
+      "turret",
+      "ding",
+      "wall",
+      "temple",
+      "lantern",
+      "fan",
+      "vase",
+      "coin",
+      "bell",
+      "scroll",
+      "teapot",
+      "lotus",
+      "kite",
+      "brush"
+    ],
+    "bg": {
+      "from": "#faf6ec",
+      "to": "#ece2cc"
+    },
+    "itemBg": {
+      "tower": [
+        "#f8f7ed",
+        "#ecead5"
+      ],
+      "gate": [
+        "#f8f0ed",
+        "#ecdcd5"
+      ],
+      "bridge": [
+        "#f8f3ed",
+        "#ece2d5"
+      ],
+      "pagoda": [
+        "#f8f5ed",
+        "#ece7d5"
+      ],
+      "pavilion": [
+        "#f8f2ed",
+        "#ecdfd5"
+      ],
+      "pailou": [
+        "#f8f5ed",
+        "#ece7d5"
+      ],
+      "turret": [
+        "#f8f5ed",
+        "#ece7d5"
+      ],
+      "ding": [
+        "#f8f5ed",
+        "#ece5d5"
+      ],
+      "wall": [
+        "#f8f6ed",
+        "#ece9d5"
+      ],
+      "temple": [
+        "#f8f1ed",
+        "#ecded5"
+      ],
+      "lantern": [
+        "#f8f3ed",
+        "#ece3d5"
+      ],
+      "fan": [
+        "#f8f1ed",
+        "#ecddd5"
+      ],
+      "vase": [
+        "#f8f1ed",
+        "#ecddd5"
+      ],
+      "coin": [
+        "#f8f4ed",
+        "#ece4d5"
+      ],
+      "bell": [
+        "#f8f4ed",
+        "#ece4d5"
+      ],
+      "scroll": [
+        "#f8f2ed",
+        "#ece0d5"
+      ],
+      "teapot": [
+        "#f8f6ed",
+        "#ece8d5"
+      ],
+      "lotus": [
+        "#f8f2ed",
+        "#ece0d5"
+      ],
+      "kite": [
+        "#f8f2ed",
+        "#ece0d5"
+      ],
+      "brush": [
+        "#f8f2ed",
+        "#ecdfd5"
+      ]
+    }
+  },
+  "ocean": {
+    "name": "海洋世界",
+    "accent": "#0284c7",
+    "kind": "icon",
+    "items": [
+      "fish",
+      "whale",
+      "shark",
+      "seahorse",
+      "jellyfish",
+      "crab",
+      "starfish",
+      "shell",
+      "coral",
+      "dolphin",
+      "turtle",
+      "squid",
+      "shrimp",
+      "oyster",
+      "submarine",
+      "anchor",
+      "helm",
+      "lighthouse",
+      "wave",
+      "snorkel",
+      "surfboard",
+      "lifebuoy",
+      "hook",
+      "compass"
+    ],
+    "bg": {
+      "from": "#e3f6ff",
+      "to": "#bfe6fa"
+    },
+    "itemBg": {
+      "fish": [
+        "#f8f0e2",
+        "#ead9bd"
+      ],
+      "whale": [
+        "#e2eff8",
+        "#bdd7ea"
+      ],
+      "shark": [
+        "#eee2f8",
+        "#d6bdea"
+      ],
+      "seahorse": [
+        "#f8f0e2",
+        "#eadabd"
+      ],
+      "jellyfish": [
+        "#e2eff8",
+        "#bdd8ea"
+      ],
+      "crab": [
+        "#f8e2e5",
+        "#eabdc4"
+      ],
+      "starfish": [
+        "#f8e5e2",
+        "#eac3bd"
+      ],
+      "shell": [
+        "#e2eff8",
+        "#bdd8ea"
+      ],
+      "coral": [
+        "#f8e8e2",
+        "#eac8bd"
+      ],
+      "dolphin": [
+        "#e2eef8",
+        "#bdd4ea"
+      ],
+      "turtle": [
+        "#eaf8e2",
+        "#ceeabd"
+      ],
+      "squid": [
+        "#f8e2e6",
+        "#eabdc4"
+      ],
+      "shrimp": [
+        "#f8e2e5",
+        "#eabdc3"
+      ],
+      "oyster": [
+        "#f8ede2",
+        "#ead4bd"
+      ],
+      "submarine": [
+        "#f8f4e2",
+        "#eae1bd"
+      ],
+      "anchor": [
+        "#e2eff8",
+        "#bdd7ea"
+      ],
+      "helm": [
+        "#f8ede2",
+        "#ead4bd"
+      ],
+      "lighthouse": [
+        "#f8e2e4",
+        "#eabdc1"
+      ],
+      "wave": [
+        "#e2eff8",
+        "#bdd7ea"
+      ],
+      "snorkel": [
+        "#e5f8e2",
+        "#c3eabd"
+      ],
+      "surfboard": [
+        "#e2f8f5",
+        "#bdeae3"
+      ],
+      "lifebuoy": [
+        "#f8e4e2",
+        "#eac0bd"
+      ],
+      "hook": [
+        "#f8efe2",
+        "#ead8bd"
+      ],
+      "compass": [
+        "#f8ebe2",
+        "#eacfbd"
+      ]
+    }
+  },
+  "dino": {
+    "name": "恐龙时代",
+    "accent": "#2f9e44",
+    "kind": "icon",
+    "items": [
+      "trex",
+      "triceratops",
+      "archaeopteryx",
+      "sauropod",
+      "pterodactyl",
+      "velociraptor",
+      "plesiosaur",
+      "mammoth",
+      "caveman",
+      "egg",
+      "nest",
+      "fossil",
+      "ammonite",
+      "skull",
+      "bones",
+      "footprint",
+      "claws",
+      "tooth",
+      "volcano",
+      "palm",
+      "fern",
+      "amber",
+      "meteor",
+      "dragonfly"
+    ],
+    "bg": {
+      "from": "#f1fbe9",
+      "to": "#d8f0c8"
+    },
+    "itemBg": {
+      "trex": [
+        "#eef8e2",
+        "#d6eabd"
+      ],
+      "triceratops": [
+        "#e2f8f4",
+        "#bdeae1"
+      ],
+      "archaeopteryx": [
+        "#f8efe2",
+        "#ead7bd"
+      ],
+      "sauropod": [
+        "#eaf8e2",
+        "#ceeabd"
+      ],
+      "pterodactyl": [
+        "#f8e2e8",
+        "#eabdc8"
+      ],
+      "velociraptor": [
+        "#f8ede2",
+        "#ead4bd"
+      ],
+      "plesiosaur": [
+        "#e2f1f8",
+        "#bddbea"
+      ],
+      "mammoth": [
+        "#f8e9e2",
+        "#eacabd"
+      ],
+      "caveman": [
+        "#f8ebe2",
+        "#ead0bd"
+      ],
+      "egg": [
+        "#f8eae2",
+        "#eaccbd"
+      ],
+      "nest": [
+        "#e5f8e2",
+        "#c3eabd"
+      ],
+      "fossil": [
+        "#f8efe2",
+        "#ead7bd"
+      ],
+      "ammonite": [
+        "#f8f0e2",
+        "#eadabd"
+      ],
+      "skull": [
+        "#f8f1e2",
+        "#eadbbd"
+      ],
+      "bones": [
+        "#f8eee2",
+        "#ead5bd"
+      ],
+      "footprint": [
+        "#f8e6e2",
+        "#eac5bd"
+      ],
+      "claws": [
+        "#f8ebe2",
+        "#ead0bd"
+      ],
+      "tooth": [
+        "#e2eff8",
+        "#bdd7ea"
+      ],
+      "volcano": [
+        "#f8ece2",
+        "#ead2bd"
+      ],
+      "palm": [
+        "#f8f6e2",
+        "#eae6bd"
+      ],
+      "fern": [
+        "#e2f8e8",
+        "#bdeac8"
+      ],
+      "amber": [
+        "#f8f2e2",
+        "#eaddbd"
+      ],
+      "meteor": [
+        "#e2eff8",
+        "#bdd7ea"
+      ],
+      "dragonfly": [
+        "#e2f3f8",
+        "#bddfea"
+      ]
+    }
+  },
+  "flags": {
+    "name": "世界国旗",
+    "accent": "#2563eb",
+    "kind": "icon",
+    "items": [
+      "cn",
+      "jp",
+      "kr",
+      "in",
+      "gb",
+      "fr",
+      "de",
+      "it",
+      "es",
+      "ru",
+      "us",
+      "ca",
+      "br",
+      "au",
+      "eg",
+      "za",
+      "ch",
+      "se",
+      "gr",
+      "tr",
+      "ar",
+      "th",
+      "vn",
+      "sg"
+    ],
+    "bg": {
+      "from": "#eef4ff",
+      "to": "#dbe7fb"
+    },
+    "itemBg": {
+      "cn": [
+        "#f8e5e2",
+        "#eac3bd"
+      ],
+      "jp": [
+        "#f8e2e6",
+        "#eabdc5"
+      ],
+      "kr": [
+        "#e2e9f8",
+        "#bdccea"
+      ],
+      "in": [
+        "#f8efe2",
+        "#ead7bd"
+      ],
+      "gb": [
+        "#e2e8f8",
+        "#bdc8ea"
+      ],
+      "fr": [
+        "#e2e6f8",
+        "#bdc5ea"
+      ],
+      "de": [
+        "#f8f1e2",
+        "#eadbbd"
+      ],
+      "it": [
+        "#e2f8e9",
+        "#bdeacc"
+      ],
+      "es": [
+        "#f8e9e2",
+        "#eacbbd"
+      ],
+      "ru": [
+        "#e2eff8",
+        "#bdd7ea"
+      ],
+      "us": [
+        "#e2eaf8",
+        "#bdceea"
+      ],
+      "ca": [
+        "#f8e3e2",
+        "#eabfbd"
+      ],
+      "br": [
+        "#e2f8e4",
+        "#bdeac1"
+      ],
+      "au": [
+        "#e2edf8",
+        "#bdd4ea"
+      ],
+      "eg": [
+        "#f8ede2",
+        "#ead4bd"
+      ],
+      "za": [
+        "#e2f8f1",
+        "#bdeadb"
+      ],
+      "ch": [
+        "#f8e2e4",
+        "#eabdc1"
+      ],
+      "se": [
+        "#e2f1f8",
+        "#bddbea"
+      ],
+      "gr": [
+        "#e2f5f8",
+        "#bde3ea"
+      ],
+      "tr": [
+        "#f8e4e2",
+        "#eac1bd"
+      ],
+      "ar": [
+        "#e2f3f8",
+        "#bddfea"
+      ],
+      "th": [
+        "#e2e2f8",
+        "#bdbdea"
+      ],
+      "vn": [
+        "#f8e6e2",
+        "#eac5bd"
+      ],
+      "sg": [
+        "#f8e2e8",
+        "#eabdc8"
+      ]
+    },
+    "itemNotes": {
+      "cn": "中国",
+      "jp": "日本",
+      "kr": "韩国",
+      "in": "印度",
+      "gb": "英国",
+      "fr": "法国",
+      "de": "德国",
+      "it": "意大利",
+      "es": "西班牙",
+      "ru": "俄罗斯",
+      "us": "美国",
+      "ca": "加拿大",
+      "br": "巴西",
+      "au": "澳大利亚",
+      "eg": "埃及",
+      "za": "南非",
+      "ch": "瑞士",
+      "se": "瑞典",
+      "gr": "希腊",
+      "tr": "土耳其",
+      "ar": "阿根廷",
+      "th": "泰国",
+      "vn": "越南",
+      "sg": "新加坡"
+    }
+  },
+  "dynasty": {
+    "name": "朝代字韵",
+    "accent": "#9a3412",
+    "kind": "icon",
+    "items": [
+      "xia",
+      "shang",
+      "zhou",
+      "qin",
+      "han",
+      "jin",
+      "sui",
+      "tang",
+      "song",
+      "yuan",
+      "ming",
+      "qing",
+      "wei",
+      "shu",
+      "wu",
+      "liao",
+      "jin_gold",
+      "qi",
+      "liang",
+      "chen",
+      "chu",
+      "yan",
+      "han_state",
+      "zhao"
+    ],
+    "bg": {
+      "from": "#fbf6ea",
+      "to": "#efe4cf"
+    },
+    "itemBg": {
+      "xia": [
+        "#f8efe2",
+        "#ead7bd"
+      ],
+      "shang": [
+        "#f8f2e2",
+        "#eaddbd"
+      ],
+      "zhou": [
+        "#e2f8e6",
+        "#bdeac5"
+      ],
+      "qin": [
+        "#e2ebf8",
+        "#bdd0ea"
+      ],
+      "han": [
+        "#f8e3e2",
+        "#eabfbd"
+      ],
+      "jin": [
+        "#e2f8f3",
+        "#bdeadf"
+      ],
+      "sui": [
+        "#e2f1f8",
+        "#bddbea"
+      ],
+      "tang": [
+        "#f8f2e2",
+        "#eaddbd"
+      ],
+      "song": [
+        "#e2f6f8",
+        "#bde6ea"
+      ],
+      "yuan": [
+        "#e2e9f8",
+        "#bdccea"
+      ],
+      "ming": [
+        "#f8e5e2",
+        "#eac3bd"
+      ],
+      "qing": [
+        "#f8f4e2",
+        "#eae1bd"
+      ],
+      "wei": [
+        "#e4e2f8",
+        "#c1bdea"
+      ],
+      "shu": [
+        "#e2f8ed",
+        "#bdead4"
+      ],
+      "wu": [
+        "#e2f3f8",
+        "#bddfea"
+      ],
+      "liao": [
+        "#e2eff8",
+        "#bdd7ea"
+      ],
+      "jin_gold": [
+        "#f8f5e2",
+        "#eae3bd"
+      ],
+      "qi": [
+        "#efe2f8",
+        "#d7bdea"
+      ],
+      "liang": [
+        "#f8e2ef",
+        "#eabdd7"
+      ],
+      "chen": [
+        "#f8e9e2",
+        "#eaccbd"
+      ],
+      "chu": [
+        "#f8e2e6",
+        "#eabdc5"
+      ],
+      "yan": [
+        "#e2f8e9",
+        "#bdeacc"
+      ],
+      "han_state": [
+        "#e9e2f8",
+        "#ccbdea"
+      ],
+      "zhao": [
+        "#f8ede2",
+        "#ead4bd"
+      ]
+    },
+    "itemNotes": {
+      "xia": "夏朝 · 金文",
+      "shang": "商朝 · 甲骨文",
+      "zhou": "周朝 · 金文",
+      "qin": "秦朝 · 小篆",
+      "han": "汉朝 · 隶书",
+      "jin": "晋朝 · 行书",
+      "sui": "隋朝 · 楷书",
+      "tang": "唐朝 · 楷书",
+      "song": "宋朝 · 宋体",
+      "yuan": "元朝 · 楷书",
+      "ming": "明朝 · 宋体",
+      "qing": "清朝 · 宋体",
+      "wei": "曹魏 · 楷书",
+      "shu": "蜀汉 · 楷书",
+      "wu": "东吴 · 小篆",
+      "liao": "辽朝 · 楷书",
+      "jin_gold": "金朝 · 楷书",
+      "qi": "齐国 · 小篆",
+      "liang": "梁朝 · 隶书",
+      "chen": "陈朝 · 小篆",
+      "chu": "楚国 · 楚文字",
+      "yan": "燕国 · 金文",
+      "han_state": "韩国 · 金文",
+      "zhao": "赵国 · 小篆"
+    },
+    "unlockLevel": "2-6"
+  },
+  "solar": {
+    "name": "二十四节气",
+    "accent": "#2e8b57",
+    "kind": "icon",
+    "items": [
+      "sprout",
+      "heavy-rain",
+      "flying-beetle",
+      "flowers",
+      "kite",
+      "grain-bundle",
+      "lotus",
+      "wheat",
+      "sickle",
+      "sun",
+      "thermometer-hot",
+      "heat-haze",
+      "falling-leaf",
+      "wind-slap",
+      "dew",
+      "maple-leaf",
+      "droplets",
+      "snowflake-1",
+      "winter-hat",
+      "snowing",
+      "snowman",
+      "dumpling",
+      "winter-gloves",
+      "thermometer-cold"
+    ],
+    "bg": {
+      "from": "#f4faf0",
+      "to": "#dcefd6"
+    },
+    "itemBg": {
+      "sprout": [
+        "#edf8e2",
+        "#d1e9b9"
+      ],
+      "heavy-rain": [
+        "#e8f8e2",
+        "#c5e9b9"
+      ],
+      "flying-beetle": [
+        "#e2f8e2",
+        "#b9e9b9"
+      ],
+      "flowers": [
+        "#e2f8e8",
+        "#b9e9c5"
+      ],
+      "kite": [
+        "#e2f8ed",
+        "#b9e9d1"
+      ],
+      "grain-bundle": [
+        "#e2f8f3",
+        "#b9e9dd"
+      ],
+      "lotus": [
+        "#e2f8f8",
+        "#b9e9e9"
+      ],
+      "wheat": [
+        "#e2f3f8",
+        "#b9dde9"
+      ],
+      "sickle": [
+        "#e2edf8",
+        "#b9d1e9"
+      ],
+      "sun": [
+        "#e2e8f8",
+        "#b9c5e9"
+      ],
+      "thermometer-hot": [
+        "#e2e2f8",
+        "#b9b9e9"
+      ],
+      "heat-haze": [
+        "#e8e2f8",
+        "#c5b9e9"
+      ],
+      "falling-leaf": [
+        "#ede2f8",
+        "#d1b9e9"
+      ],
+      "wind-slap": [
+        "#f3e2f8",
+        "#ddb9e9"
+      ],
+      "dew": [
+        "#f8e2f8",
+        "#e9b9e9"
+      ],
+      "maple-leaf": [
+        "#f8e2f3",
+        "#e9b9dd"
+      ],
+      "droplets": [
+        "#f8e2ed",
+        "#e9b9d1"
+      ],
+      "snowflake-1": [
+        "#f8e2e8",
+        "#e9b9c5"
+      ],
+      "winter-hat": [
+        "#f8e2e2",
+        "#e9b9b9"
+      ],
+      "snowing": [
+        "#f8e8e2",
+        "#e9c5b9"
+      ],
+      "snowman": [
+        "#f8ede2",
+        "#e9d1b9"
+      ],
+      "dumpling": [
+        "#f8f3e2",
+        "#e9ddb9"
+      ],
+      "winter-gloves": [
+        "#f8f8e2",
+        "#e9e9b9"
+      ],
+      "thermometer-cold": [
+        "#f3f8e2",
+        "#dde9b9"
+      ]
+    },
+    "itemNotes": {
+      "sprout": "立春",
+      "heavy-rain": "雨水",
+      "flying-beetle": "惊蛰",
+      "flowers": "春分",
+      "kite": "清明",
+      "grain-bundle": "谷雨",
+      "lotus": "立夏",
+      "wheat": "小满",
+      "sickle": "芒种",
+      "sun": "夏至",
+      "thermometer-hot": "小暑",
+      "heat-haze": "大暑",
+      "falling-leaf": "立秋",
+      "wind-slap": "处暑",
+      "dew": "白露",
+      "maple-leaf": "秋分",
+      "droplets": "寒露",
+      "snowflake-1": "霜降",
+      "winter-hat": "立冬",
+      "snowing": "小雪",
+      "snowman": "大雪",
+      "dumpling": "冬至",
+      "winter-gloves": "小寒",
+      "thermometer-cold": "大寒"
+    },
+    "unlockLevel": "3-6"
+  },
+  "mahjong": {
+    "name": "麻将牌趣",
+    "accent": "#b3261e",
+    "kind": "icon",
+    "items": [
+      "east",
+      "south",
+      "west",
+      "north",
+      "red",
+      "green",
+      "white",
+      "man1",
+      "man2",
+      "man3",
+      "man4",
+      "man5",
+      "man6",
+      "man7",
+      "man8",
+      "man9",
+      "pin1",
+      "pin2",
+      "pin3",
+      "pin4",
+      "pin5",
+      "pin6",
+      "pin7",
+      "pin8",
+      "pin9",
+      "sou1",
+      "sou2",
+      "sou3",
+      "sou4",
+      "sou5",
+      "sou6",
+      "sou7",
+      "sou8",
+      "sou9"
+    ],
+    "bg": {
+      "from": "#fbf4ea",
+      "to": "#efe2cc"
+    },
+    "itemBg": {
+      "east": [
+        "#f8e8e2",
+        "#e9c5b9"
+      ],
+      "south": [
+        "#f8ece2",
+        "#e9ceb9"
+      ],
+      "west": [
+        "#f8efe2",
+        "#e9d6b9"
+      ],
+      "north": [
+        "#f8f3e2",
+        "#e9deb9"
+      ],
+      "red": [
+        "#f8f7e2",
+        "#e9e7b9"
+      ],
+      "green": [
+        "#f5f8e2",
+        "#e3e9b9"
+      ],
+      "white": [
+        "#f1f8e2",
+        "#dae9b9"
+      ],
+      "man1": [
+        "#edf8e2",
+        "#d2e9b9"
+      ],
+      "man2": [
+        "#eaf8e2",
+        "#c9e9b9"
+      ],
+      "man3": [
+        "#e6f8e2",
+        "#c1e9b9"
+      ],
+      "man4": [
+        "#e2f8e2",
+        "#b9e9ba"
+      ],
+      "man5": [
+        "#e2f8e6",
+        "#b9e9c2"
+      ],
+      "man6": [
+        "#e2f8ea",
+        "#b9e9cb"
+      ],
+      "man7": [
+        "#e2f8ee",
+        "#b9e9d3"
+      ],
+      "man8": [
+        "#e2f8f2",
+        "#b9e9dc"
+      ],
+      "man9": [
+        "#e2f8f6",
+        "#b9e9e4"
+      ],
+      "pin1": [
+        "#e2f7f8",
+        "#b9e5e9"
+      ],
+      "pin2": [
+        "#e2f3f8",
+        "#b9dde9"
+      ],
+      "pin3": [
+        "#e2eff8",
+        "#b9d5e9"
+      ],
+      "pin4": [
+        "#e2ebf8",
+        "#b9cce9"
+      ],
+      "pin5": [
+        "#e2e7f8",
+        "#b9c4e9"
+      ],
+      "pin6": [
+        "#e2e3f8",
+        "#b9bbe9"
+      ],
+      "pin7": [
+        "#e5e2f8",
+        "#c0b9e9"
+      ],
+      "pin8": [
+        "#e9e2f8",
+        "#c8b9e9"
+      ],
+      "pin9": [
+        "#ede2f8",
+        "#d0b9e9"
+      ],
+      "sou1": [
+        "#f1e2f8",
+        "#d9b9e9"
+      ],
+      "sou2": [
+        "#f5e2f8",
+        "#e1b9e9"
+      ],
+      "sou3": [
+        "#f8e2f8",
+        "#e9b9e8"
+      ],
+      "sou4": [
+        "#f8e2f4",
+        "#e9b9e0"
+      ],
+      "sou5": [
+        "#f8e2f0",
+        "#e9b9d7"
+      ],
+      "sou6": [
+        "#f8e2ec",
+        "#e9b9cf"
+      ],
+      "sou7": [
+        "#f8e2e8",
+        "#e9b9c7"
+      ],
+      "sou8": [
+        "#f8e2e4",
+        "#e9b9be"
+      ],
+      "sou9": [
+        "#f8e4e2",
+        "#e9bdb9"
+      ]
+    }
+  },
+  "zodiac": {
+    "name": "黄道十二宫",
+    "accent": "#d4af5a",
+    "kind": "icon",
+    "items": [
+      "aries",
+      "taurus",
+      "gemini",
+      "cancer",
+      "leo",
+      "virgo",
+      "libra",
+      "scorpio",
+      "sagittarius",
+      "capricorn",
+      "aquarius",
+      "pisces"
+    ],
+    "bg": {
+      "from": "#101326",
+      "to": "#070a18"
+    }
+  },
+  "shengxiao": {
+    "name": "十二生肖",
+    "accent": "#d4b26a",
+    "kind": "icon",
+    "items": [
+      "rat",
+      "ox",
+      "tiger",
+      "rabbit",
+      "dragon",
+      "snake",
+      "horse",
+      "goat",
+      "monkey",
+      "rooster",
+      "dog",
+      "pig"
+    ],
+    "bg": {
+      "from": "#123130",
+      "to": "#061618"
+    }
+  }
+}

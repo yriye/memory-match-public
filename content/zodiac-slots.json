@@ -1,0 +1,276 @@
+{
+  "note": "黄道十二宫固定顺序；已实装前 3 宫，其余 9 宫预留槽位，关卡以后设计。",
+  "order": [
+    {
+      "zodiac": 1,
+      "key": "aries",
+      "name": "白羊座",
+      "latin": "Aries",
+      "glyph": "♈",
+      "implemented": true
+    },
+    {
+      "zodiac": 2,
+      "key": "origin",
+      "name": "金牛座",
+      "latin": "Taurus",
+      "glyph": "♉",
+      "implemented": true
+    },
+    {
+      "zodiac": 3,
+      "key": "mirror_dome",
+      "name": "双子座",
+      "latin": "Gemini",
+      "glyph": "♊",
+      "implemented": true
+    },
+    {
+      "zodiac": 4,
+      "key": "star_storm",
+      "name": "巨蟹座",
+      "latin": "Cancer",
+      "glyph": "♋",
+      "implemented": false,
+      "reservedChapter": {
+        "key": "star_storm",
+        "name": "巨蟹座",
+        "order": 3,
+        "constellation": {
+          "latin": "Cancer",
+          "glyph": "♋",
+          "zodiac": 4,
+          "tagline": "黄道第四宫 · 举着大钳子的小螃蟹",
+          "lines": [
+            [
+              "tarf",
+              "zeta_cnc"
+            ],
+            [
+              "zeta_cnc",
+              "chi_cnc"
+            ],
+            [
+              "zeta_cnc",
+              "eta_cnc"
+            ],
+            [
+              "chi_cnc",
+              "xi_cnc"
+            ],
+            [
+              "xi_cnc",
+              "iota_cnc"
+            ],
+            [
+              "xi_cnc",
+              "eta_cnc"
+            ],
+            [
+              "eta_cnc",
+              "gamma_cnc"
+            ],
+            [
+              "gamma_cnc",
+              "asellus_australis"
+            ],
+            [
+              "asellus_australis",
+              "omicron1_cnc"
+            ],
+            [
+              "omicron1_cnc",
+              "acubens"
+            ]
+          ],
+          "stars": [
+            {
+              "id": "eta_cnc",
+              "label": "η Cnc",
+              "name": "η Cnc",
+              "ra": 128.1771,
+              "dec": 20.4492,
+              "mag": 5.33,
+              "x": 54.8,
+              "y": 50.8,
+              "mx": 54.4,
+              "my": 49.8
+            },
+            {
+              "id": "omicron1_cnc",
+              "label": "ο¹ Cnc",
+              "name": "ο¹ Cnc",
+              "ra": 134.3119,
+              "dec": 15.3229,
+              "mag": 5.22,
+              "x": 10.2,
+              "y": 59.9,
+              "mx": 32.7,
+              "my": 65.9
+            },
+            {
+              "id": "xi_cnc",
+              "label": "ξ Cnc",
+              "name": "ξ Cnc",
+              "ra": 127.9878,
+              "dec": 22.0411,
+              "mag": 5.16,
+              "x": 56.2,
+              "y": 33.7,
+              "mx": 58.7,
+              "my": 34
+            },
+            {
+              "id": "chi_cnc",
+              "label": "χ Cnc",
+              "name": "χ Cnc",
+              "ra": 125.0165,
+              "dec": 27.2276,
+              "mag": 5.13,
+              "x": 77.7,
+              "y": 21.8,
+              "mx": 62.1,
+              "my": 15.4
+            },
+            {
+              "id": "zeta_cnc",
+              "label": "ζ Cnc",
+              "name": "ζ Cnc",
+              "ra": 123.0541,
+              "dec": 17.6493,
+              "mag": 4.67,
+              "x": 92,
+              "y": 54.5,
+              "mx": 75.4,
+              "my": 55.5
+            },
+            {
+              "id": "gamma_cnc",
+              "label": "γ Cnc",
+              "name": "Asellus Borealis · γ Cnc",
+              "ra": 130.8214,
+              "dec": 21.4686,
+              "mag": 4.66,
+              "x": 35.6,
+              "y": 38.6,
+              "mx": 37.7,
+              "my": 36.8
+            },
+            {
+              "id": "acubens",
+              "label": "α Cnc",
+              "name": "Acubens · α Cnc",
+              "ra": 134.6217,
+              "dec": 11.8577,
+              "mag": 4.26,
+              "x": 8,
+              "y": 76.9,
+              "mx": 31.7,
+              "my": 79.8
+            },
+            {
+              "id": "iota_cnc",
+              "label": "ι Cnc",
+              "name": "ι Cnc",
+              "ra": 131.6742,
+              "dec": 28.7597,
+              "mag": 4.02,
+              "x": 29.4,
+              "y": 16.6,
+              "mx": 41,
+              "my": 9
+            },
+            {
+              "id": "asellus_australis",
+              "label": "δ Cnc",
+              "name": "Asellus Australis · δ Cnc",
+              "ra": 131.1712,
+              "dec": 18.1543,
+              "mag": 3.94,
+              "x": 33.1,
+              "y": 55.6,
+              "mx": 33.3,
+              "my": 52.8
+            },
+            {
+              "id": "tarf",
+              "label": "β Cnc",
+              "name": "Tarf · β Cnc",
+              "ra": 124.1286,
+              "dec": 9.1859,
+              "mag": 3.52,
+              "x": 84.2,
+              "y": 83.4,
+              "mx": 64.9,
+              "my": 91
+            }
+          ]
+        }
+      }
+    },
+    {
+      "zodiac": 5,
+      "key": "leo",
+      "name": "狮子座",
+      "latin": "Leo",
+      "glyph": "♌",
+      "implemented": false
+    },
+    {
+      "zodiac": 6,
+      "key": "virgo",
+      "name": "室女座",
+      "latin": "Virgo",
+      "glyph": "♍",
+      "implemented": false
+    },
+    {
+      "zodiac": 7,
+      "key": "libra",
+      "name": "天秤座",
+      "latin": "Libra",
+      "glyph": "♎",
+      "implemented": false
+    },
+    {
+      "zodiac": 8,
+      "key": "scorpius",
+      "name": "天蝎座",
+      "latin": "Scorpius",
+      "glyph": "♏",
+      "implemented": false
+    },
+    {
+      "zodiac": 9,
+      "key": "sagittarius",
+      "name": "人马座",
+      "latin": "Sagittarius",
+      "glyph": "♐",
+      "implemented": false
+    },
+    {
+      "zodiac": 10,
+      "key": "capricorn",
+      "name": "摩羯座",
+      "latin": "Capricorn",
+      "glyph": "♑",
+      "implemented": false
+    },
+    {
+      "zodiac": 11,
+      "key": "aquarius",
+      "name": "宝瓶座",
+      "latin": "Aquarius",
+      "glyph": "♒",
+      "implemented": false
+    },
+    {
+      "zodiac": 12,
+      "key": "pisces",
+      "name": "双鱼座",
+      "latin": "Pisces",
+      "glyph": "♓",
+      "implemented": false
+    }
+  ]
+}
